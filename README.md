@@ -62,6 +62,7 @@ The proposed stack is Python, Pandas, NumPy, Scikit-learn, DEAP, Matplotlib, Sea
 | `outputs/results/` | Experiment metrics and machine-readable results. |
 | `models/` | Generated Phase 5 pipelines and metadata for local inference. |
 | `config/` | Settings files for future data, simulation and experiment runs. |
+| `dashboard/` | Streamlit research pages, shared charts and a read-only archive loader. |
 
 The `.gitkeep` files preserve folders that would otherwise have no tracked files in Git. The ignore rules keep raw and processed dataset files local.
 
@@ -88,6 +89,7 @@ The requirements cover exploration, simulation, prediction and optimisation. Sci
 7. **Optimisation.** Evolve six continuous queue and power weights for one decision context using a fixed forecast bank.
 8. **Rolling integration.** Combine frozen forecasts, the GA and the simulator. Evaluate matched realised development days and document the results.
 9. **Final evaluation.** Assess the fixed methods on held-out simulation seeds 1000–1019.
+10. **Research dashboard.** Present the study, final outcomes and evidence in Streamlit. Phase 10A delivers the overview, results and findings pages.
 
 ## Current status
 
@@ -260,3 +262,33 @@ cd /d C:\EV_Charging_Optimisation
 ```
 
 The runner is serial by default. Use `--workers 8` to run eight independent case workers, or `--batch 1` through `--batch 4` to run a frozen five-seed batch. A restart with `--resume` checks prior records before continuing. `--retry-failed` is available with `--resume` for an explicitly reviewed identical retry. The separate random-search comparator follows the primary experiment and reuses its stress requests. Analysis requires all 960 primary runs. The [progress manifest](outputs/results/final/progress_manifest.json) lists missing or failed work. See the [final tables and traces](outputs/results/final/) and the [PNG and SVG figures](outputs/figures/final/).
+
+## Run the Phase 10A research dashboard
+
+From the project root in Windows CMD, install the demo dependencies in the existing virtual environment and start Streamlit. Open the local URL printed in the terminal.
+
+```cmd
+cd /d C:\EV_Charging_Optimisation
+.venv\Scripts\python.exe -m pip install -r requirements-demo.txt
+.venv\Scripts\python.exe -m streamlit run dashboard/app.py
+```
+
+**Research Overview** describes the dataset, virtual station and matched evaluation. **Experimental Results** filters saved outcomes by demand, algorithm and metric, and shows seed-level traces, confidence intervals, paired differences, runtime and the constraint audit. **Research Findings** uses the archived model scores and held-out comparisons to explain the observed trade-offs. The simulation, machine learning and genetic algorithm pages are marked as planned for Phase 10B.
+
+The dashboard reads the local Phase 9 archive in `outputs/results/final/`, Phase 5 historical test metrics, the preprocessing quality summary and the registered configuration files. Install the archive and frozen artifacts locally if they are absent. The interface reads their saved values directly. The existing scientific CLI tools remain the entry points for generating those artifacts.
+
+| Dashboard module | Purpose |
+| --- | --- |
+| `dashboard/app.py` | Sets up navigation, selects an installed version and caches the validated archive. |
+| `dashboard/pages/` | Composes the overview, filterable experiment results and evidence-based findings. |
+| `dashboard/components/` | Shares the Plotly charts, metric cards and demand controls across pages. |
+| `dashboard/services/results.py` | Checks file schemas, matched run keys and archived confidence intervals before rendering. |
+| `dashboard/assets/` | Holds presentation styles and the version registry. |
+
+The [registry](dashboard/assets/registry.json) associates `original_phase9` with the existing models, metrics and results directory. Register later versions under new keys with their own artifact paths and the same report schemas. The sidebar offers only versions whose required files are present.
+
+The scientific interfaces available for future pages are `simulate` and `resume_simulation` in `src.simulation`, `load_model` and the prediction functions in `src.ml_prediction`, `load_forecast_generator` and `ForecastGenerator.generate` in `src.forecast_scenarios`, and `optimise` in `src.genetic_algorithm`. The archive includes representative stress-case interval, decision and allocation traces for seed 1000.
+
+```cmd
+.venv\Scripts\python.exe -W error -m unittest discover -s tests -v
+```
