@@ -1,0 +1,52 @@
+# Python virtual environments
+.venv/
+venv/
+env/
+ENV/
+.env/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local datasets
+/data/raw/*
+!/data/raw/.gitkeep
+/data/processed/*
+!/data/processed/.gitkeep
+
+# Notebook checkpoints
+.ipynb_checkpoints/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# Generated local ML pipelines
+/models/*.joblib
+
+# Credentials and API keys
+.env
+.env.*
+.netrc
+.pypirc
+credentials
+credentials.*
+secrets
+secrets.*
+api_key
+api_key.*
+api_keys
+api_keys.*
+*.pem
+*.key
+*.p12
+*.pfx
