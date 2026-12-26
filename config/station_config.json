@@ -1,0 +1,15 @@
+{
+  "charging_points": 8,
+  "station_power_capacity_kw": 50,
+  "max_charging_point_power_kw": 11,
+  "interval_minutes": 15,
+  "normal_daily_arrivals": 25,
+  "low_daily_arrivals": 15,
+  "high_daily_arrivals": 40,
+  "stress_daily_arrivals": 60,
+  "random_seed": 42,
+  "charging_efficiency": 1.0,
+  "vehicle_power_options_kw": [3.7, 7, 11],
+  "departure_buffer_minutes": 30,
+  "release_on_completion": true
+}

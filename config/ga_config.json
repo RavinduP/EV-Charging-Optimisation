@@ -1,0 +1,24 @@
+{
+  "population_size": 24,
+  "generations": 12,
+  "chromosome_length": 6,
+  "gene_lower_bound": 0.0,
+  "gene_upper_bound": 1.0,
+  "tournament_size": 3,
+  "crossover_probability": 0.8,
+  "mutation_probability": 0.2,
+  "gene_mutation_probability": 0.2,
+  "mutation_sigma": 0.15,
+  "elite_count": 2,
+  "random_seed": 42,
+  "objective": {
+    "mean_wait_weight": 0.25,
+    "tail_wait_weight": 0.15,
+    "unmet_energy_weight": 0.4,
+    "unsatisfied_weight": 0.2,
+    "waiting_scale_minutes": 120.0,
+    "tail_wait_scale_minutes": 120.0,
+    "tail_fraction": 0.1,
+    "risk_weight": 0.25
+  }
+}

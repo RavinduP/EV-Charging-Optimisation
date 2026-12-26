@@ -1,0 +1,25 @@
+{
+  "boundaries": {
+    "train_start": "2021-10-01",
+    "selection_start": "2022-06-01",
+    "calibration_start": "2022-07-01",
+    "test_start": "2022-08-01",
+    "test_stop": "2022-09-30",
+    "test_label_cutoff": "2022-10-01"
+  },
+  "high_target_quantile": 0.9,
+  "demand_display_start": "2022-08-08",
+  "demand_display_days": 7,
+  "demand_candidates": {
+    "rf_shallow": {"family": "random_forest", "n_estimators": 80, "max_depth": 7, "min_samples_leaf": 20},
+    "rf_deeper": {"family": "random_forest", "n_estimators": 100, "max_depth": 12, "min_samples_leaf": 30},
+    "poisson_small": {"family": "hist_poisson", "max_iter": 80, "max_leaf_nodes": 15, "min_samples_leaf": 40, "learning_rate": 0.07},
+    "poisson_medium": {"family": "hist_poisson", "max_iter": 100, "max_leaf_nodes": 23, "min_samples_leaf": 35, "learning_rate": 0.05}
+  },
+  "session_candidates": {
+    "rf_shallow": {"family": "random_forest", "n_estimators": 80, "max_depth": 8, "min_samples_leaf": 12},
+    "rf_deeper": {"family": "random_forest", "n_estimators": 100, "max_depth": 12, "min_samples_leaf": 18},
+    "gb_squared": {"family": "gradient_boosting", "loss": "squared_error", "n_estimators": 100, "max_depth": 2, "min_samples_leaf": 15, "learning_rate": 0.05},
+    "gb_absolute": {"family": "gradient_boosting", "loss": "absolute_error", "n_estimators": 120, "max_depth": 3, "min_samples_leaf": 12, "learning_rate": 0.04}
+  }
+}
