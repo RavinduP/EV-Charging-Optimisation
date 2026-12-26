@@ -2,22 +2,13 @@
 
 import streamlit as st
 
-from dashboard.pages import experimental_results, findings, overview
+from dashboard.pages import experimental_results, findings, genetic_algorithm, machine_learning, overview, simulation
 from dashboard.services.results import ROOT, DataError, load_experiment, read_registry
 
 
 @st.cache_data(show_spinner=False)
 def _cached_experiment(version, signature):
     return load_experiment(version)
-
-
-def _planned_page(title, description):
-    def show():
-        st.title(title)
-        st.info("Planned for Phase 10B")
-        st.write(description)
-
-    return show
 
 
 def main():
@@ -49,11 +40,11 @@ def main():
                            icon=":material/analytics:", url_path="experimental_results")
     pages = [
         st.Page(lambda: overview.show(data, results_page), title="Research Overview", icon=":material/dashboard:", default=True),
-        st.Page(_planned_page("Charging station simulation", "The simulation page will use the existing station simulator."),
+        st.Page(lambda: simulation.show(data),
                 title="Charging Station Simulation", icon=":material/ev_station:", url_path="simulation"),
-        st.Page(_planned_page("Machine learning", "The model page will use the frozen prediction interfaces."),
+        st.Page(lambda: machine_learning.show(data),
                 title="Machine Learning", icon=":material/query_stats:", url_path="machine_learning"),
-        st.Page(_planned_page("Genetic algorithm", "The optimiser page will demonstrate the existing GA and forecast cases."),
+        st.Page(lambda: genetic_algorithm.show(data),
                 title="Genetic Algorithm", icon=":material/account_tree:", url_path="genetic_algorithm"),
         results_page,
         st.Page(lambda: findings.show(data), title="Research Findings", icon=":material/insights:", url_path="research_findings"),
@@ -61,7 +52,6 @@ def main():
     active = st.navigation(pages, position="hidden")
     for page in pages:
         st.sidebar.page_link(page)
-    st.sidebar.caption("Simulation, Machine Learning and Genetic Algorithm pages are planned for Phase 10B.")
     active.run()
 
 

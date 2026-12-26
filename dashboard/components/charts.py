@@ -13,9 +13,15 @@ METHOD_COLORS = {"B1": "#31587e", "B2": "#567f9e", "B3": "#608098", "B4": "#6f51
                  "G2": "#2c7e94", "G3": "#667837", "G4": "#815aa2", "G5": "#007b76"}
 
 
+def light_figure(data=None):
+    # A plain layout avoids loading deprecated map traces from Plotly's bundled templates.
+    return go.Figure(data, layout=dict(template="none", paper_bgcolor="#fff", plot_bgcolor="#fff",
+                                      font=dict(family="Segoe UI, Arial, sans-serif", color="#27465c")))
+
+
 def _style(figure, x, y=None, *, height=340, legend=False):
     figure.update_layout(
-        template="plotly_white", height=height, margin=dict(l=8, r=16, t=14, b=38),
+        height=height, margin=dict(l=8, r=16, t=14, b=38),
         paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
         font=dict(family="Segoe UI, Arial, sans-serif", color="#27465c", size=12),
         xaxis=dict(title=x, gridcolor="#e4edf3", zerolinecolor="#9cb0bf", automargin=True),
@@ -42,7 +48,7 @@ def _interval_scatter(values, low, high, labels, colors, *, name, value_format):
 def mean_chart(frame, metric_key):
     metric = METRICS[metric_key]
     labels = frame["method"].map(short_name).tolist()
-    figure = go.Figure(_interval_scatter(frame["mean"], frame["ci_low"], frame["ci_high"], labels,
+    figure = light_figure(_interval_scatter(frame["mean"], frame["ci_low"], frame["ci_high"], labels,
                                        [METHOD_COLORS.get(label, BLUE) for label in labels],
                                        name="Mean", value_format=f".{metric.digits}f"))
     _style(figure, metric.axis_label, height=max(215, 79 + 24 * len(labels)))
@@ -52,7 +58,7 @@ def mean_chart(frame, metric_key):
 
 def seed_chart(frame, metric_key):
     metric = METRICS[metric_key]
-    figure = go.Figure()
+    figure = light_figure()
     for method, group in frame.sort_values("seed").groupby("method", sort=False):
         label = short_name(method)
         figure.add_scatter(x=group["seed"].tolist(), y=group[metric_key].tolist(), mode="lines+markers",
@@ -69,7 +75,7 @@ def paired_chart(frame, metric_key):
     units = frame["units"].iloc[0]
     labels = (frame["method"] + " − " + frame["reference"]).tolist()
     colors = [TEAL if primary else BLUE for primary in frame["is_primary"]]
-    figure = go.Figure(_interval_scatter(frame["mean_difference"], frame["ci_low"], frame["ci_high"], labels, colors,
+    figure = light_figure(_interval_scatter(frame["mean_difference"], frame["ci_low"], frame["ci_high"], labels, colors,
                                        name="Mean difference", value_format=f".{metric.digits + 1}f"))
     figure.add_vline(x=0, line_color="#536c82", line_width=1, line_dash="dash")
     _style(figure, f"Method minus reference ({units})", height=max(220, 86 + 27 * len(labels)))
@@ -78,7 +84,7 @@ def paired_chart(frame, metric_key):
 
 
 def runtime_chart(frame, *, log=False):
-    figure = go.Figure()
+    figure = light_figure()
     labels = frame["method"].map(short_name).tolist()
     for column, name, color in (("mean_run_seconds", "Mean", TEAL), ("max_run_seconds", "Maximum", BLUE)):
         figure.add_bar(x=labels, y=frame[column].tolist(), name=name, marker_color=color,
@@ -89,6 +95,15 @@ def runtime_chart(frame, *, log=False):
     return figure
 
 
-def render(figure, key):
-    st.plotly_chart(figure, key=key, width="stretch", theme=None,
+def render(figure, key, *, alt=None):
+    st.plotly_chart(figure, key=key, width="stretch", theme=None, alt=alt,
                     config={"displaylogo": False, "responsive": True, "modeBarButtonsToRemove": ["lasso2d", "select2d"]})
+
+
+def lines(x, series, xlabel, ylabel, *, height=315, step=False):
+    """Use the dashboard's existing scientific chart style for a time or generation series."""
+    figure = light_figure()
+    for name, (values, color) in series.items():
+        figure.add_scatter(x=list(x), y=list(values), name=name, mode="lines+markers",
+                           line=dict(color=color, width=2, shape="hv" if step else "linear"), marker=dict(size=4))
+    return _style(figure, xlabel, ylabel, height=height, legend=len(series) > 1)
