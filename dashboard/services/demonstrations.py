@@ -2,6 +2,7 @@
 
 from dataclasses import asdict, dataclass, replace
 from pathlib import Path
+from pickle import UnpicklingError
 
 import pandas as pd
 import streamlit as st
@@ -13,29 +14,47 @@ from src.fitness import evaluate_policies
 from src.forecast_scenarios import ForecastMode, UncertaintyConfig, load_forecast_generator, validate_forecast_seed
 from src.ga_policies import GENE_NAMES, INITIAL_CHROMOSOME, decode_policies, validate_chromosome
 from src.genetic_algorithm import GAConfig, optimise, random_search
-from src.ml_prediction import load_model
 from src.rollout import RolloutContext
 
 
 UNCERTAINTY = ROOT / "config/uncertainty_config.json"
 GA_ARCHIVE = ROOT / "outputs/results/ga"
+FORECAST_DATA = (
+    "data/processed/demand_forecasting.csv", "data/processed/cleaned_sessions.csv",
+    "data/processed/simulation_calibration_train.csv",
+    *(f"outputs/results/ml/calibration_{name}.csv"
+      for name in ("demand_calendar", "demand_lag", "energy", "duration", "session_pairs")),
+)
 
 
 def uses_original_models(version):
     return version.models_dir == (ROOT / "models").resolve()
 
 
-@st.cache_resource(max_entries=4, show_spinner=False)
-def frozen_forecaster(version, station, signature):
+def frozen_forecaster(version, station):
+    """Check all files used by the scientific loader before reusing the cached generator."""
     # The scientific loader binds its calibration inputs to the original repository paths.
     if not uses_original_models(version):
         raise DataError("Forecast generation requires the registered original models and their calibration artifacts.")
-    return load_forecast_generator(ROOT, UncertaintyConfig.from_json(UNCERTAINTY), station)
+    paths = (UNCERTAINTY, *(ROOT / name for name in FORECAST_DATA),
+             *(version.models_dir / f"{model}.{extension}"
+               for model in ("demand_calendar", "energy", "duration") for extension in ("json", "joblib")))
+    signature = []
+    for path in paths:
+        try:
+            info = path.stat()
+        except OSError as error:
+            raise DataError(f"Forecast input unavailable: {path.name}. Restore the original project artifact.") from error
+        signature.append((path, info.st_mtime_ns, info.st_size))
+    return _cached_forecaster(station, tuple(signature))
 
 
 @st.cache_resource(max_entries=4, show_spinner=False)
-def frozen_lag_model(models_dir, signature):
-    return load_model(models_dir, "demand_lag")
+def _cached_forecaster(station, signature):
+    try:
+        return load_forecast_generator(ROOT, UncertaintyConfig.from_json(UNCERTAINTY), station)
+    except (EOFError, UnpicklingError) as error:
+        raise DataError("Cannot load a frozen forecast pipeline. Restore the original model artifacts.") from error
 
 
 def model_metadata(version, model):

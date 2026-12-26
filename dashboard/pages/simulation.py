@@ -121,7 +121,7 @@ def _saved(experiment, station):
     key = st.selectbox("Saved replay", keys, key="station_archive_key",
                        format_func=lambda item: f"{item[0].title()} · seed {item[1]} · {method_label(item[2])}")
     st.caption("Replay uses exported allocations and recorded session timestamps.")
-    replay(saved_run(tables, station, key), (experiment.version.key, key), "archive_station")
+    replay(saved_run(tables, station, key), (experiment.version.key, signature, key), "archive_station")
 
 
 def _development(experiment, station):
@@ -133,7 +133,7 @@ def _development(experiment, station):
             scenario = demand_selector(experiment, "development_demand", default="low")
             method = st.selectbox("Scheduling algorithm", DEFAULT_METHODS, format_func=method_label, key="development_method")
         with second:
-            seed = st.number_input("Development seed", min_value=0, value=42, step=1, key="development_seed",
+            seed = st.number_input("Development seed", min_value=0, value=42, step=1, required=True, key="development_seed",
                                    help="Seeds 1000–1019 are reserved for final evaluation.")
             budget = st.selectbox("GA search budget", ["quick", "rolling"], format_func=str.title, key="development_budget")
         submitted = st.form_submit_button("Run simulation", type="primary", icon=":material/play_arrow:", key="development_run")
@@ -141,8 +141,8 @@ def _development(experiment, station):
     if submitted:
         progress = st.progress(0, text="Preparing the development case")
         try:
-            result = run_development(scenario, method, int(seed), budget, station,
-                                     lambda: frozen_forecaster(experiment.version, station, experiment.version.signature()),
+            result = run_development(scenario, method, seed, budget, station,
+                                     lambda: frozen_forecaster(experiment.version, station),
                                      progress=lambda value, label: progress.progress(value, text=label))
             st.session_state[result_key] = result
         except (OSError, ValueError, RuntimeError) as error:

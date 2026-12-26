@@ -60,10 +60,18 @@ def _prepare(run):
         for column in columns:
             frame[column] = pd.to_datetime(frame[column])
     intervals = run.intervals.sort_values("interval_start").reset_index(drop=True)
-    if intervals.empty or intervals["interval_start"].duplicated().any():
-        raise DataError("The interval trace has missing or duplicate boundaries.")
-    if run.allocations.duplicated(["interval_start", "charger_id"]).any() or run.vehicles["vehicle_id"].duplicated().any():
-        raise DataError("The selected archive contains duplicate ports or vehicle identifiers.")
+    starts, ends = intervals["interval_start"], intervals["interval_end"]
+    if (intervals.empty or not (ends - starts).eq(run.station.interval).all()
+            or not starts.iloc[1:].reset_index(drop=True).equals(ends.iloc[:-1].reset_index(drop=True))):
+        raise DataError("The interval trace must contain consecutive station intervals.")
+    allocations = run.allocations
+    if (allocations.duplicated(["interval_start", "charger_id"]).any()
+            or allocations.duplicated(["interval_start", "vehicle_id"]).any()
+            or run.vehicles["vehicle_id"].duplicated().any()):
+        raise DataError("The station trace contains duplicate ports or vehicle assignments.")
+    ports = {f"CP-{index:02}" for index in range(1, run.station.charging_points + 1)}
+    if not allocations["interval_start"].isin(starts).all() or not allocations["charger_id"].isin(ports).all():
+        raise DataError("A charger allocation refers to an unknown port or interval.")
     if not run.allocations["vehicle_id"].isin(run.vehicles["vehicle_id"]).all():
         raise DataError("A charger allocation refers to a vehicle absent from the trace.")
     groups = run.allocations.groupby("interval_start").agg(

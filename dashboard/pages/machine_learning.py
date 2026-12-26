@@ -9,7 +9,7 @@ import streamlit as st
 from dashboard.components import charts
 from dashboard.components.layout import demand_selector, evidence_cards
 from dashboard.services.demonstrations import (
-    UNCERTAINTY, forecast_demo, frozen_forecaster, frozen_lag_model, model_metadata, uses_original_models,
+    UNCERTAINTY, forecast_demo, frozen_forecaster, model_metadata, uses_original_models,
 )
 from dashboard.services.results import ROOT
 from src.entities import StationConfig
@@ -51,14 +51,14 @@ def _model(experiment):
         ("Test samples", f"{counts['test']:,}", "Chronologically held-out rows"),
         ("Test MAE", f"{selected['mae']:.4f}", metadata["target_unit"]),
         ("Test RMSE", f"{selected['rmse']:.4f}", metadata["target_unit"]),
-        ("Test R²", f"{selected['r2']:.4f}", "Explained variance"),
+        ("Test R²", f"{selected['r2']:.4f}", "Coefficient of determination"),
     ])
     st.subheader("Historical statistical references")
     table = scores.loc[scores["is_reference"] | scores["model_id"].eq(metadata["model_id"]),
                        ["model_id", "mae", "rmse", "r2"]]
     st.dataframe(table.rename(columns={"model_id": "Model", "mae": "MAE", "rmse": "RMSE", "r2": "R²"}),
                  hide_index=True, alt="Saved held-out errors and R-squared for the fitted model and statistical references.")
-    st.caption("Lower MAE and RMSE indicate smaller historical prediction errors.")
+    st.caption(f"MAE and RMSE are in {metadata['target_unit']}. R² is unitless.")
     with st.expander("Algorithm configuration and input features"):
         st.write(f"{metadata['model_family'].replace('_', ' ').title()} · {metadata['model_id']}")
         st.write(metadata["prediction_assumption"])
@@ -72,6 +72,8 @@ def _model(experiment):
         if path.is_file():
             st.subheader("Saved evaluation figure")
             st.image(path, caption=alt, width="stretch", alt=alt)
+        else:
+            st.info(f"Saved evaluation figure unavailable. Restore {filename} in outputs/figures/ml.")
 
 
 def arrival_chart(intervals):
@@ -116,12 +118,12 @@ def _forecast(experiment):
     state_key = f"{experiment.version.key}_forecast_result"
     if submitted:
         try:
+            if day is None:
+                raise ValueError("Select a forecast issue date.")
+            issue = datetime.combine(day, time)
             started = perf_counter()
             with st.status("Generating forecast scenarios", expanded=False) as status:
-                signature = experiment.version.signature()
-                frozen_lag_model(experiment.version.models_dir, signature)
-                generator = frozen_forecaster(experiment.version, station, signature)
-                issue = datetime.combine(day, time)
+                generator = frozen_forecaster(experiment.version, station)
                 intervals, vehicles = forecast_demo(generator, issue, experiment.demand[demand], mode)
                 st.session_state[state_key] = (issue, demand, mode, intervals, vehicles, perf_counter() - started)
                 status.update(label="Forecast generated", state="complete")

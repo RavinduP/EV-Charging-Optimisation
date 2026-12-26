@@ -105,18 +105,18 @@ def _report(result):
 def _quick(experiment):
     st.caption("Uses the Phase 7 quick preset and the same congested station fixture. Results stay in this session.")
     with st.form("ga_quick_form"):
-        seed = st.number_input("Development seed", min_value=0, value=42, step=1, key="ga_demo_seed",
+        seed = st.number_input("Development seed", min_value=0, value=42, step=1, required=True, key="ga_demo_seed",
                                help="Seeds 1000–1019 are reserved for final evaluation.")
         run = st.form_submit_button("Run quick GA demonstration", type="primary", icon=":material/play_arrow:", key="ga_demo_run")
     state_key = f"{experiment.version.key}_quick_ga"
     if run:
         progress = st.progress(0.05, text="Preparing the quick benchmark")
         try:
-            validate_forecast_seed(int(seed))
+            validate_forecast_seed(seed)
             station = StationConfig.from_json(experiment.version.station_config)
-            generator = frozen_forecaster(experiment.version, station, experiment.version.signature())
+            generator = frozen_forecaster(experiment.version, station)
             st.session_state[state_key] = quick_ga_demo(
-                station, generator, int(seed), progress=lambda value, label: progress.progress(value, text=label))
+                station, generator, seed, progress=lambda value, label: progress.progress(value, text=label))
         except (OSError, ValueError, RuntimeError) as error:
             st.error(str(error), title="Quick demonstration could not finish")
         finally:
