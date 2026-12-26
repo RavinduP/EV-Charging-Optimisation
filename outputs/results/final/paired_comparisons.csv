@@ -1,0 +1,393 @@
+question,scenario,method,reference,metric,is_primary,n_pairs,candidate_mean,reference_mean,mean_difference,median_difference,ci_low,ci_high,wins,ties,losses,signed_improvement,relative_improvement_percent,units,absolute_improvement
+RQ1,low,G0,B1,realized_service_cost,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,cost,-0.0
+RQ1,low,G0,B1,fully_satisfied_percentage,False,20,100.0,100.0,0.0,0.0,0.0,0.0,0,20,0,0.0,0.0,percentage points,0.0
+RQ1,low,G0,B1,average_wait_all_minutes,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,minutes,-0.0
+RQ1,low,G0,B1,p95_wait_all_minutes,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,minutes,-0.0
+RQ1,low,G0,B1,total_unmet_energy_kwh,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,kWh,-0.0
+RQ1,low,G0,B1,energy_fulfilment_percentage,False,20,100.0,100.0,0.0,0.0,0.0,0.0,0,20,0,0.0,0.0,percentage points,0.0
+RQ1,low,G0,B1,left_without_admission,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,vehicles,-0.0
+RQ1,low,G0,B2,realized_service_cost,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,cost,-0.0
+RQ1,low,G0,B2,fully_satisfied_percentage,False,20,100.0,100.0,0.0,0.0,0.0,0.0,0,20,0,0.0,0.0,percentage points,0.0
+RQ1,low,G0,B2,average_wait_all_minutes,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,minutes,-0.0
+RQ1,low,G0,B2,p95_wait_all_minutes,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,minutes,-0.0
+RQ1,low,G0,B2,total_unmet_energy_kwh,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,kWh,-0.0
+RQ1,low,G0,B2,energy_fulfilment_percentage,False,20,100.0,100.0,0.0,0.0,0.0,0.0,0,20,0,0.0,0.0,percentage points,0.0
+RQ1,low,G0,B2,left_without_admission,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,vehicles,-0.0
+RQ1,low,G0,B5,realized_service_cost,False,20,0.0,4.1347548494475316e-21,-4.1347548494475316e-21,0.0,-1.2404264548342595e-20,0.0,0,20,0,4.1347548494475316e-21,100.0,cost,4.1347548494475316e-21
+RQ1,low,G0,B5,fully_satisfied_percentage,False,20,100.0,100.0,0.0,0.0,0.0,0.0,0,20,0,0.0,0.0,percentage points,0.0
+RQ1,low,G0,B5,average_wait_all_minutes,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,minutes,-0.0
+RQ1,low,G0,B5,p95_wait_all_minutes,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,minutes,-0.0
+RQ1,low,G0,B5,total_unmet_energy_kwh,False,20,0.0,2.7755575615628915e-18,-2.7755575615628915e-18,0.0,-8.326672684688674e-18,0.0,0,20,0,2.7755575615628915e-18,100.0,kWh,2.7755575615628915e-18
+RQ1,low,G0,B5,energy_fulfilment_percentage,False,20,100.0,100.0,0.0,0.0,0.0,0.0,0,20,0,0.0,0.0,percentage points,0.0
+RQ1,low,G0,B5,left_without_admission,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,vehicles,-0.0
+RQ2,low,G2,G0,realized_service_cost,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,cost,-0.0
+RQ2,low,G2,G0,fully_satisfied_percentage,False,20,100.0,100.0,0.0,0.0,0.0,0.0,0,20,0,0.0,0.0,percentage points,0.0
+RQ2,low,G2,G0,average_wait_all_minutes,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,minutes,-0.0
+RQ2,low,G2,G0,p95_wait_all_minutes,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,minutes,-0.0
+RQ2,low,G2,G0,total_unmet_energy_kwh,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,kWh,-0.0
+RQ2,low,G2,G0,energy_fulfilment_percentage,False,20,100.0,100.0,0.0,0.0,0.0,0.0,0,20,0,0.0,0.0,percentage points,0.0
+RQ2,low,G2,G0,left_without_admission,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,vehicles,-0.0
+RQ3,low,G2,G1,realized_service_cost,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,cost,-0.0
+RQ3,low,G2,G1,fully_satisfied_percentage,False,20,100.0,100.0,0.0,0.0,0.0,0.0,0,20,0,0.0,0.0,percentage points,0.0
+RQ3,low,G2,G1,average_wait_all_minutes,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,minutes,-0.0
+RQ3,low,G2,G1,p95_wait_all_minutes,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,minutes,-0.0
+RQ3,low,G2,G1,total_unmet_energy_kwh,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,kWh,-0.0
+RQ3,low,G2,G1,energy_fulfilment_percentage,False,20,100.0,100.0,0.0,0.0,0.0,0.0,0,20,0,0.0,0.0,percentage points,0.0
+RQ3,low,G2,G1,left_without_admission,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,vehicles,-0.0
+RQ4,low,G3,G2,realized_service_cost,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,cost,-0.0
+RQ4,low,G3,G2,fully_satisfied_percentage,False,20,100.0,100.0,0.0,0.0,0.0,0.0,0,20,0,0.0,0.0,percentage points,0.0
+RQ4,low,G3,G2,average_wait_all_minutes,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,minutes,-0.0
+RQ4,low,G3,G2,p95_wait_all_minutes,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,minutes,-0.0
+RQ4,low,G3,G2,total_unmet_energy_kwh,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,kWh,-0.0
+RQ4,low,G3,G2,energy_fulfilment_percentage,False,20,100.0,100.0,0.0,0.0,0.0,0.0,0,20,0,0.0,0.0,percentage points,0.0
+RQ4,low,G3,G2,left_without_admission,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,vehicles,-0.0
+RQ5,low,G4,G3,realized_service_cost,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,cost,-0.0
+RQ5,low,G4,G3,fully_satisfied_percentage,False,20,100.0,100.0,0.0,0.0,0.0,0.0,0,20,0,0.0,0.0,percentage points,0.0
+RQ5,low,G4,G3,average_wait_all_minutes,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,minutes,-0.0
+RQ5,low,G4,G3,p95_wait_all_minutes,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,minutes,-0.0
+RQ5,low,G4,G3,total_unmet_energy_kwh,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,kWh,-0.0
+RQ5,low,G4,G3,energy_fulfilment_percentage,False,20,100.0,100.0,0.0,0.0,0.0,0.0,0,20,0,0.0,0.0,percentage points,0.0
+RQ5,low,G4,G3,left_without_admission,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,vehicles,-0.0
+RQ6,low,G5,G4,realized_service_cost,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,cost,-0.0
+RQ6,low,G5,G4,fully_satisfied_percentage,False,20,100.0,100.0,0.0,0.0,0.0,0.0,0,20,0,0.0,0.0,percentage points,0.0
+RQ6,low,G5,G4,average_wait_all_minutes,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,minutes,-0.0
+RQ6,low,G5,G4,p95_wait_all_minutes,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,minutes,-0.0
+RQ6,low,G5,G4,total_unmet_energy_kwh,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,kWh,-0.0
+RQ6,low,G5,G4,energy_fulfilment_percentage,False,20,100.0,100.0,0.0,0.0,0.0,0.0,0,20,0,0.0,0.0,percentage points,0.0
+RQ6,low,G5,G4,left_without_admission,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,vehicles,-0.0
+RQ7,low,G5,B1,realized_service_cost,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,cost,-0.0
+RQ7,low,G5,B1,fully_satisfied_percentage,False,20,100.0,100.0,0.0,0.0,0.0,0.0,0,20,0,0.0,0.0,percentage points,0.0
+RQ7,low,G5,B1,average_wait_all_minutes,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,minutes,-0.0
+RQ7,low,G5,B1,p95_wait_all_minutes,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,minutes,-0.0
+RQ7,low,G5,B1,total_unmet_energy_kwh,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,kWh,-0.0
+RQ7,low,G5,B1,energy_fulfilment_percentage,False,20,100.0,100.0,0.0,0.0,0.0,0.0,0,20,0,0.0,0.0,percentage points,0.0
+RQ7,low,G5,B1,left_without_admission,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,vehicles,-0.0
+RQ7,low,G5,B2,realized_service_cost,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,cost,-0.0
+RQ7,low,G5,B2,fully_satisfied_percentage,False,20,100.0,100.0,0.0,0.0,0.0,0.0,0,20,0,0.0,0.0,percentage points,0.0
+RQ7,low,G5,B2,average_wait_all_minutes,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,minutes,-0.0
+RQ7,low,G5,B2,p95_wait_all_minutes,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,minutes,-0.0
+RQ7,low,G5,B2,total_unmet_energy_kwh,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,kWh,-0.0
+RQ7,low,G5,B2,energy_fulfilment_percentage,False,20,100.0,100.0,0.0,0.0,0.0,0.0,0,20,0,0.0,0.0,percentage points,0.0
+RQ7,low,G5,B2,left_without_admission,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,vehicles,-0.0
+RQ7,low,G5,B3,realized_service_cost,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,cost,-0.0
+RQ7,low,G5,B3,fully_satisfied_percentage,False,20,100.0,100.0,0.0,0.0,0.0,0.0,0,20,0,0.0,0.0,percentage points,0.0
+RQ7,low,G5,B3,average_wait_all_minutes,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,minutes,-0.0
+RQ7,low,G5,B3,p95_wait_all_minutes,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,minutes,-0.0
+RQ7,low,G5,B3,total_unmet_energy_kwh,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,kWh,-0.0
+RQ7,low,G5,B3,energy_fulfilment_percentage,False,20,100.0,100.0,0.0,0.0,0.0,0.0,0,20,0,0.0,0.0,percentage points,0.0
+RQ7,low,G5,B3,left_without_admission,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,vehicles,-0.0
+RQ7,low,G5,B4,realized_service_cost,False,20,0.0,4.1347548494475316e-21,-4.1347548494475316e-21,0.0,-1.2404264548342595e-20,0.0,0,20,0,4.1347548494475316e-21,100.0,cost,4.1347548494475316e-21
+RQ7,low,G5,B4,fully_satisfied_percentage,False,20,100.0,100.0,0.0,0.0,0.0,0.0,0,20,0,0.0,0.0,percentage points,0.0
+RQ7,low,G5,B4,average_wait_all_minutes,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,minutes,-0.0
+RQ7,low,G5,B4,p95_wait_all_minutes,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,minutes,-0.0
+RQ7,low,G5,B4,total_unmet_energy_kwh,False,20,0.0,2.7755575615628915e-18,-2.7755575615628915e-18,0.0,-8.326672684688674e-18,0.0,0,20,0,2.7755575615628915e-18,100.0,kWh,2.7755575615628915e-18
+RQ7,low,G5,B4,energy_fulfilment_percentage,False,20,100.0,100.0,0.0,0.0,0.0,0.0,0,20,0,0.0,0.0,percentage points,0.0
+RQ7,low,G5,B4,left_without_admission,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,vehicles,-0.0
+RQ7,low,G5,B5,realized_service_cost,False,20,0.0,4.1347548494475316e-21,-4.1347548494475316e-21,0.0,-1.2404264548342595e-20,0.0,0,20,0,4.1347548494475316e-21,100.0,cost,4.1347548494475316e-21
+RQ7,low,G5,B5,fully_satisfied_percentage,False,20,100.0,100.0,0.0,0.0,0.0,0.0,0,20,0,0.0,0.0,percentage points,0.0
+RQ7,low,G5,B5,average_wait_all_minutes,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,minutes,-0.0
+RQ7,low,G5,B5,p95_wait_all_minutes,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,minutes,-0.0
+RQ7,low,G5,B5,total_unmet_energy_kwh,False,20,0.0,2.7755575615628915e-18,-2.7755575615628915e-18,0.0,-8.326672684688674e-18,0.0,0,20,0,2.7755575615628915e-18,100.0,kWh,2.7755575615628915e-18
+RQ7,low,G5,B5,energy_fulfilment_percentage,False,20,100.0,100.0,0.0,0.0,0.0,0.0,0,20,0,0.0,0.0,percentage points,0.0
+RQ7,low,G5,B5,left_without_admission,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,vehicles,-0.0
+RQ7,low,G5,B6,realized_service_cost,False,20,0.0,4.1347548494475316e-21,-4.1347548494475316e-21,0.0,-1.2404264548342595e-20,0.0,0,20,0,4.1347548494475316e-21,100.0,cost,4.1347548494475316e-21
+RQ7,low,G5,B6,fully_satisfied_percentage,False,20,100.0,100.0,0.0,0.0,0.0,0.0,0,20,0,0.0,0.0,percentage points,0.0
+RQ7,low,G5,B6,average_wait_all_minutes,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,minutes,-0.0
+RQ7,low,G5,B6,p95_wait_all_minutes,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,minutes,-0.0
+RQ7,low,G5,B6,total_unmet_energy_kwh,False,20,0.0,2.7755575615628915e-18,-2.7755575615628915e-18,0.0,-8.326672684688674e-18,0.0,0,20,0,2.7755575615628915e-18,100.0,kWh,2.7755575615628915e-18
+RQ7,low,G5,B6,energy_fulfilment_percentage,False,20,100.0,100.0,0.0,0.0,0.0,0.0,0,20,0,0.0,0.0,percentage points,0.0
+RQ7,low,G5,B6,left_without_admission,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,vehicles,-0.0
+RQ1,normal,G0,B1,realized_service_cost,False,20,0.0008749999999999973,0.0008749999999999973,0.0,0.0,0.0,0.0,0,20,0,-0.0,-0.0,cost,-0.0
+RQ1,normal,G0,B1,fully_satisfied_percentage,False,20,100.0,100.0,0.0,0.0,0.0,0.0,0,20,0,0.0,0.0,percentage points,0.0
+RQ1,normal,G0,B1,average_wait_all_minutes,False,20,0.06,0.06,0.0,0.0,0.0,0.0,0,20,0,-0.0,-0.0,minutes,-0.0
+RQ1,normal,G0,B1,p95_wait_all_minutes,False,20,0.5999999999999979,0.5999999999999979,0.0,0.0,0.0,0.0,0,20,0,-0.0,-0.0,minutes,-0.0
+RQ1,normal,G0,B1,total_unmet_energy_kwh,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,kWh,-0.0
+RQ1,normal,G0,B1,energy_fulfilment_percentage,False,20,100.0,100.0,0.0,0.0,0.0,0.0,0,20,0,0.0,0.0,percentage points,0.0
+RQ1,normal,G0,B1,left_without_admission,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,vehicles,-0.0
+RQ1,normal,G0,B2,realized_service_cost,False,20,0.0008749999999999973,0.0008749999999999973,0.0,0.0,0.0,0.0,0,20,0,-0.0,-0.0,cost,-0.0
+RQ1,normal,G0,B2,fully_satisfied_percentage,False,20,100.0,100.0,0.0,0.0,0.0,0.0,0,20,0,0.0,0.0,percentage points,0.0
+RQ1,normal,G0,B2,average_wait_all_minutes,False,20,0.06,0.06,0.0,0.0,0.0,0.0,0,20,0,-0.0,-0.0,minutes,-0.0
+RQ1,normal,G0,B2,p95_wait_all_minutes,False,20,0.5999999999999979,0.5999999999999979,0.0,0.0,0.0,0.0,0,20,0,-0.0,-0.0,minutes,-0.0
+RQ1,normal,G0,B2,total_unmet_energy_kwh,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,kWh,-0.0
+RQ1,normal,G0,B2,energy_fulfilment_percentage,False,20,100.0,100.0,0.0,0.0,0.0,0.0,0,20,0,0.0,0.0,percentage points,0.0
+RQ1,normal,G0,B2,left_without_admission,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,vehicles,-0.0
+RQ1,normal,G0,B5,realized_service_cost,False,20,0.0008749999999999973,0.0011875,-0.00031250000000000266,0.0,-0.000875000000000008,-2.3918972436770867e-21,2,18,0,0.00031250000000000266,26.315789473684433,cost,0.00031250000000000266
+RQ1,normal,G0,B5,fully_satisfied_percentage,False,20,100.0,100.0,0.0,0.0,0.0,0.0,0,20,0,0.0,0.0,percentage points,0.0
+RQ1,normal,G0,B5,average_wait_all_minutes,False,20,0.06,0.12,-0.06000000000000001,0.0,-0.15000000000000002,0.0,2,18,0,0.06000000000000001,50.00000000000001,minutes,0.06000000000000001
+RQ1,normal,G0,B5,p95_wait_all_minutes,False,20,0.5999999999999979,0.75,-0.15000000000000213,0.0,-0.4500000000000064,0.0,1,19,0,0.15000000000000213,20.000000000000284,minutes,0.15000000000000213
+RQ1,normal,G0,B5,total_unmet_energy_kwh,False,20,0.0,5.551115123125783e-18,-5.551115123125783e-18,0.0,-1.3877787807814457e-17,0.0,0,20,0,5.551115123125783e-18,100.0,kWh,5.551115123125783e-18
+RQ1,normal,G0,B5,energy_fulfilment_percentage,False,20,100.0,100.0,0.0,0.0,0.0,0.0,0,20,0,0.0,0.0,percentage points,0.0
+RQ1,normal,G0,B5,left_without_admission,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,vehicles,-0.0
+RQ2,normal,G2,G0,realized_service_cost,False,20,0.0008749999999999973,0.0008749999999999973,0.0,0.0,0.0,0.0,0,20,0,-0.0,-0.0,cost,-0.0
+RQ2,normal,G2,G0,fully_satisfied_percentage,False,20,100.0,100.0,0.0,0.0,0.0,0.0,0,20,0,0.0,0.0,percentage points,0.0
+RQ2,normal,G2,G0,average_wait_all_minutes,False,20,0.06,0.06,0.0,0.0,0.0,0.0,0,20,0,-0.0,-0.0,minutes,-0.0
+RQ2,normal,G2,G0,p95_wait_all_minutes,False,20,0.5999999999999979,0.5999999999999979,0.0,0.0,0.0,0.0,0,20,0,-0.0,-0.0,minutes,-0.0
+RQ2,normal,G2,G0,total_unmet_energy_kwh,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,kWh,-0.0
+RQ2,normal,G2,G0,energy_fulfilment_percentage,False,20,100.0,100.0,0.0,0.0,0.0,0.0,0,20,0,0.0,0.0,percentage points,0.0
+RQ2,normal,G2,G0,left_without_admission,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,vehicles,-0.0
+RQ3,normal,G2,G1,realized_service_cost,False,20,0.0008749999999999973,0.0008749999999999973,0.0,0.0,0.0,0.0,0,20,0,-0.0,-0.0,cost,-0.0
+RQ3,normal,G2,G1,fully_satisfied_percentage,False,20,100.0,100.0,0.0,0.0,0.0,0.0,0,20,0,0.0,0.0,percentage points,0.0
+RQ3,normal,G2,G1,average_wait_all_minutes,False,20,0.06,0.06,0.0,0.0,0.0,0.0,0,20,0,-0.0,-0.0,minutes,-0.0
+RQ3,normal,G2,G1,p95_wait_all_minutes,False,20,0.5999999999999979,0.5999999999999979,0.0,0.0,0.0,0.0,0,20,0,-0.0,-0.0,minutes,-0.0
+RQ3,normal,G2,G1,total_unmet_energy_kwh,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,kWh,-0.0
+RQ3,normal,G2,G1,energy_fulfilment_percentage,False,20,100.0,100.0,0.0,0.0,0.0,0.0,0,20,0,0.0,0.0,percentage points,0.0
+RQ3,normal,G2,G1,left_without_admission,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,vehicles,-0.0
+RQ4,normal,G3,G2,realized_service_cost,False,20,0.0008749999999999973,0.0008749999999999973,0.0,0.0,0.0,0.0,0,20,0,-0.0,-0.0,cost,-0.0
+RQ4,normal,G3,G2,fully_satisfied_percentage,False,20,100.0,100.0,0.0,0.0,0.0,0.0,0,20,0,0.0,0.0,percentage points,0.0
+RQ4,normal,G3,G2,average_wait_all_minutes,False,20,0.06,0.06,0.0,0.0,0.0,0.0,0,20,0,-0.0,-0.0,minutes,-0.0
+RQ4,normal,G3,G2,p95_wait_all_minutes,False,20,0.5999999999999979,0.5999999999999979,0.0,0.0,0.0,0.0,0,20,0,-0.0,-0.0,minutes,-0.0
+RQ4,normal,G3,G2,total_unmet_energy_kwh,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,kWh,-0.0
+RQ4,normal,G3,G2,energy_fulfilment_percentage,False,20,100.0,100.0,0.0,0.0,0.0,0.0,0,20,0,0.0,0.0,percentage points,0.0
+RQ4,normal,G3,G2,left_without_admission,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,vehicles,-0.0
+RQ5,normal,G4,G3,realized_service_cost,False,20,0.0008749999999999973,0.0008749999999999973,0.0,0.0,0.0,0.0,0,20,0,-0.0,-0.0,cost,-0.0
+RQ5,normal,G4,G3,fully_satisfied_percentage,False,20,100.0,100.0,0.0,0.0,0.0,0.0,0,20,0,0.0,0.0,percentage points,0.0
+RQ5,normal,G4,G3,average_wait_all_minutes,False,20,0.06,0.06,0.0,0.0,0.0,0.0,0,20,0,-0.0,-0.0,minutes,-0.0
+RQ5,normal,G4,G3,p95_wait_all_minutes,False,20,0.5999999999999979,0.5999999999999979,0.0,0.0,0.0,0.0,0,20,0,-0.0,-0.0,minutes,-0.0
+RQ5,normal,G4,G3,total_unmet_energy_kwh,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,kWh,-0.0
+RQ5,normal,G4,G3,energy_fulfilment_percentage,False,20,100.0,100.0,0.0,0.0,0.0,0.0,0,20,0,0.0,0.0,percentage points,0.0
+RQ5,normal,G4,G3,left_without_admission,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,vehicles,-0.0
+RQ6,normal,G5,G4,realized_service_cost,False,20,0.0008749999999999973,0.0008749999999999973,0.0,0.0,0.0,0.0,0,20,0,-0.0,-0.0,cost,-0.0
+RQ6,normal,G5,G4,fully_satisfied_percentage,False,20,100.0,100.0,0.0,0.0,0.0,0.0,0,20,0,0.0,0.0,percentage points,0.0
+RQ6,normal,G5,G4,average_wait_all_minutes,False,20,0.06,0.06,0.0,0.0,0.0,0.0,0,20,0,-0.0,-0.0,minutes,-0.0
+RQ6,normal,G5,G4,p95_wait_all_minutes,False,20,0.5999999999999979,0.5999999999999979,0.0,0.0,0.0,0.0,0,20,0,-0.0,-0.0,minutes,-0.0
+RQ6,normal,G5,G4,total_unmet_energy_kwh,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,kWh,-0.0
+RQ6,normal,G5,G4,energy_fulfilment_percentage,False,20,100.0,100.0,0.0,0.0,0.0,0.0,0,20,0,0.0,0.0,percentage points,0.0
+RQ6,normal,G5,G4,left_without_admission,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,vehicles,-0.0
+RQ7,normal,G5,B1,realized_service_cost,False,20,0.0008749999999999973,0.0008749999999999973,0.0,0.0,0.0,0.0,0,20,0,-0.0,-0.0,cost,-0.0
+RQ7,normal,G5,B1,fully_satisfied_percentage,False,20,100.0,100.0,0.0,0.0,0.0,0.0,0,20,0,0.0,0.0,percentage points,0.0
+RQ7,normal,G5,B1,average_wait_all_minutes,False,20,0.06,0.06,0.0,0.0,0.0,0.0,0,20,0,-0.0,-0.0,minutes,-0.0
+RQ7,normal,G5,B1,p95_wait_all_minutes,False,20,0.5999999999999979,0.5999999999999979,0.0,0.0,0.0,0.0,0,20,0,-0.0,-0.0,minutes,-0.0
+RQ7,normal,G5,B1,total_unmet_energy_kwh,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,kWh,-0.0
+RQ7,normal,G5,B1,energy_fulfilment_percentage,False,20,100.0,100.0,0.0,0.0,0.0,0.0,0,20,0,0.0,0.0,percentage points,0.0
+RQ7,normal,G5,B1,left_without_admission,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,vehicles,-0.0
+RQ7,normal,G5,B2,realized_service_cost,False,20,0.0008749999999999973,0.0008749999999999973,0.0,0.0,0.0,0.0,0,20,0,-0.0,-0.0,cost,-0.0
+RQ7,normal,G5,B2,fully_satisfied_percentage,False,20,100.0,100.0,0.0,0.0,0.0,0.0,0,20,0,0.0,0.0,percentage points,0.0
+RQ7,normal,G5,B2,average_wait_all_minutes,False,20,0.06,0.06,0.0,0.0,0.0,0.0,0,20,0,-0.0,-0.0,minutes,-0.0
+RQ7,normal,G5,B2,p95_wait_all_minutes,False,20,0.5999999999999979,0.5999999999999979,0.0,0.0,0.0,0.0,0,20,0,-0.0,-0.0,minutes,-0.0
+RQ7,normal,G5,B2,total_unmet_energy_kwh,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,kWh,-0.0
+RQ7,normal,G5,B2,energy_fulfilment_percentage,False,20,100.0,100.0,0.0,0.0,0.0,0.0,0,20,0,0.0,0.0,percentage points,0.0
+RQ7,normal,G5,B2,left_without_admission,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,vehicles,-0.0
+RQ7,normal,G5,B3,realized_service_cost,False,20,0.0008749999999999973,0.0008749999999999973,0.0,0.0,0.0,0.0,0,20,0,-0.0,-0.0,cost,-0.0
+RQ7,normal,G5,B3,fully_satisfied_percentage,False,20,100.0,100.0,0.0,0.0,0.0,0.0,0,20,0,0.0,0.0,percentage points,0.0
+RQ7,normal,G5,B3,average_wait_all_minutes,False,20,0.06,0.06,0.0,0.0,0.0,0.0,0,20,0,-0.0,-0.0,minutes,-0.0
+RQ7,normal,G5,B3,p95_wait_all_minutes,False,20,0.5999999999999979,0.5999999999999979,0.0,0.0,0.0,0.0,0,20,0,-0.0,-0.0,minutes,-0.0
+RQ7,normal,G5,B3,total_unmet_energy_kwh,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,kWh,-0.0
+RQ7,normal,G5,B3,energy_fulfilment_percentage,False,20,100.0,100.0,0.0,0.0,0.0,0.0,0,20,0,0.0,0.0,percentage points,0.0
+RQ7,normal,G5,B3,left_without_admission,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,vehicles,-0.0
+RQ7,normal,G5,B4,realized_service_cost,False,20,0.0008749999999999973,0.0011875,-0.00031250000000000266,0.0,-0.000875000000000008,-2.3918972436770867e-21,2,18,0,0.00031250000000000266,26.315789473684433,cost,0.00031250000000000266
+RQ7,normal,G5,B4,fully_satisfied_percentage,False,20,100.0,100.0,0.0,0.0,0.0,0.0,0,20,0,0.0,0.0,percentage points,0.0
+RQ7,normal,G5,B4,average_wait_all_minutes,False,20,0.06,0.12,-0.06000000000000001,0.0,-0.15000000000000002,0.0,2,18,0,0.06000000000000001,50.00000000000001,minutes,0.06000000000000001
+RQ7,normal,G5,B4,p95_wait_all_minutes,False,20,0.5999999999999979,0.75,-0.15000000000000213,0.0,-0.4500000000000064,0.0,1,19,0,0.15000000000000213,20.000000000000284,minutes,0.15000000000000213
+RQ7,normal,G5,B4,total_unmet_energy_kwh,False,20,0.0,5.551115123125783e-18,-5.551115123125783e-18,0.0,-1.3877787807814457e-17,0.0,0,20,0,5.551115123125783e-18,100.0,kWh,5.551115123125783e-18
+RQ7,normal,G5,B4,energy_fulfilment_percentage,False,20,100.0,100.0,0.0,0.0,0.0,0.0,0,20,0,0.0,0.0,percentage points,0.0
+RQ7,normal,G5,B4,left_without_admission,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,vehicles,-0.0
+RQ7,normal,G5,B5,realized_service_cost,False,20,0.0008749999999999973,0.0011875,-0.00031250000000000266,0.0,-0.000875000000000008,-2.3918972436770867e-21,2,18,0,0.00031250000000000266,26.315789473684433,cost,0.00031250000000000266
+RQ7,normal,G5,B5,fully_satisfied_percentage,False,20,100.0,100.0,0.0,0.0,0.0,0.0,0,20,0,0.0,0.0,percentage points,0.0
+RQ7,normal,G5,B5,average_wait_all_minutes,False,20,0.06,0.12,-0.06000000000000001,0.0,-0.15000000000000002,0.0,2,18,0,0.06000000000000001,50.00000000000001,minutes,0.06000000000000001
+RQ7,normal,G5,B5,p95_wait_all_minutes,False,20,0.5999999999999979,0.75,-0.15000000000000213,0.0,-0.4500000000000064,0.0,1,19,0,0.15000000000000213,20.000000000000284,minutes,0.15000000000000213
+RQ7,normal,G5,B5,total_unmet_energy_kwh,False,20,0.0,5.551115123125783e-18,-5.551115123125783e-18,0.0,-1.3877787807814457e-17,0.0,0,20,0,5.551115123125783e-18,100.0,kWh,5.551115123125783e-18
+RQ7,normal,G5,B5,energy_fulfilment_percentage,False,20,100.0,100.0,0.0,0.0,0.0,0.0,0,20,0,0.0,0.0,percentage points,0.0
+RQ7,normal,G5,B5,left_without_admission,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,vehicles,-0.0
+RQ7,normal,G5,B6,realized_service_cost,False,20,0.0008749999999999973,0.0011875,-0.00031250000000000266,0.0,-0.000875000000000008,-2.3918972436770867e-21,2,18,0,0.00031250000000000266,26.315789473684433,cost,0.00031250000000000266
+RQ7,normal,G5,B6,fully_satisfied_percentage,False,20,100.0,100.0,0.0,0.0,0.0,0.0,0,20,0,0.0,0.0,percentage points,0.0
+RQ7,normal,G5,B6,average_wait_all_minutes,False,20,0.06,0.12,-0.06000000000000001,0.0,-0.15000000000000002,0.0,2,18,0,0.06000000000000001,50.00000000000001,minutes,0.06000000000000001
+RQ7,normal,G5,B6,p95_wait_all_minutes,False,20,0.5999999999999979,0.75,-0.15000000000000213,0.0,-0.4500000000000064,0.0,1,19,0,0.15000000000000213,20.000000000000284,minutes,0.15000000000000213
+RQ7,normal,G5,B6,total_unmet_energy_kwh,False,20,0.0,5.551115123125783e-18,-5.551115123125783e-18,0.0,-1.3877787807814457e-17,0.0,0,20,0,5.551115123125783e-18,100.0,kWh,5.551115123125783e-18
+RQ7,normal,G5,B6,energy_fulfilment_percentage,False,20,100.0,100.0,0.0,0.0,0.0,0.0,0,20,0,0.0,0.0,percentage points,0.0
+RQ7,normal,G5,B6,left_without_admission,False,20,0.0,0.0,0.0,0.0,0.0,0.0,0,20,0,-0.0,,vehicles,-0.0
+RQ1,high,G0,B1,realized_service_cost,False,20,0.09023142500224583,0.0892222837878211,0.001009141214424744,0.0,-0.004674793226839045,0.007103247222981655,9,7,4,-0.001009141214424744,-1.131041676566558,cost,-0.001009141214424744
+RQ1,high,G0,B1,fully_satisfied_percentage,False,20,96.5,94.125,2.375,1.25,1.125,3.875,10,10,0,2.375,2.5232403718459495,percentage points,2.375
+RQ1,high,G0,B1,average_wait_all_minutes,False,20,9.58125,9.61875,-0.0375,0.0,-0.45,0.3375,5,9,6,0.0375,0.3898635477582846,minutes,0.0375
+RQ1,high,G0,B1,p95_wait_all_minutes,False,20,47.99999999999996,42.74999999999996,5.249999999999999,0.0,0.8624999999999929,11.100000000000009,1,13,6,-5.249999999999999,-12.280701754385975,minutes,-5.249999999999999
+RQ1,high,G0,B1,total_unmet_energy_kwh,False,20,6.028500000000012,7.375071428571443,-1.3465714285714325,0.0,-3.334302678571434,0.01922142857142675,7,10,3,1.3465714285714325,18.258418804660504,kWh,1.3465714285714325
+RQ1,high,G0,B1,energy_fulfilment_percentage,False,20,99.18237812443853,99.00106967804473,0.18130844639381252,0.0,-0.0008864731199620977,0.45804707026825325,7,10,3,0.18130844639381252,0.18313786606895716,percentage points,0.18130844639381252
+RQ1,high,G0,B1,left_without_admission,False,20,0.1,0.4,-0.3,0.0,-0.6,-0.05,4,16,0,0.3,75.0,vehicles,0.3
+RQ1,high,G0,B2,realized_service_cost,False,20,0.09023142500224583,0.09166691829853851,-0.0014354932962926687,0.0,-0.007283802767932357,0.004034175986122172,8,6,6,0.0014354932962926687,1.5659883881092087,cost,0.0014354932962926687
+RQ1,high,G0,B2,fully_satisfied_percentage,False,20,96.5,95.375,1.125,0.0,0.5,1.75,8,12,0,1.125,1.1795543905635648,percentage points,1.125
+RQ1,high,G0,B2,average_wait_all_minutes,False,20,9.58125,8.68125,0.9,0.1875,0.31875,1.575,1,9,10,-0.9,-10.36717062634989,minutes,-0.9
+RQ1,high,G0,B2,p95_wait_all_minutes,False,20,47.99999999999996,47.62499999999993,0.3750000000000206,0.0,-4.199999999999976,4.500000000000043,4,11,5,-0.3750000000000206,-0.7874015748031941,minutes,-0.3750000000000206
+RQ1,high,G0,B2,total_unmet_energy_kwh,False,20,6.028500000000012,8.938766581632661,-2.9102665816326505,-0.3874999999999966,-4.843171619897955,-1.2189389030612217,11,9,0,2.9102665816326505,32.557809347126856,kWh,2.9102665816326505
+RQ1,high,G0,B2,energy_fulfilment_percentage,False,20,99.18237812443853,98.80006730036534,0.3823108240731713,0.06169702294037904,0.16831062737364114,0.6296630674762632,11,9,0,0.3823108240731713,0.3869540117932264,percentage points,0.3823108240731713
+RQ1,high,G0,B2,left_without_admission,False,20,0.1,0.1,0.0,0.0,0.0,0.0,0,20,0,-0.0,-0.0,vehicles,-0.0
+RQ1,high,G0,B5,realized_service_cost,False,20,0.09023142500224583,0.09579193255133323,-0.00556050754908737,-6.197565338264545e-05,-0.013894191923798111,0.0017612272411353961,10,5,5,0.00556050754908737,5.8047764576704735,cost,0.00556050754908737
+RQ1,high,G0,B5,fully_satisfied_percentage,False,20,96.5,95.0,1.5,1.25,0.75,2.25,10,10,0,1.5,1.5789473684210527,percentage points,1.5
+RQ1,high,G0,B5,average_wait_all_minutes,False,20,9.58125,9.28125,0.3,0.0,-0.31875,0.99375,6,7,7,-0.3,-3.2323232323232323,minutes,-0.3
+RQ1,high,G0,B5,p95_wait_all_minutes,False,20,47.99999999999996,49.12499999999993,-1.12499999999998,0.0,-6.263437499999979,3.5250000000000115,6,9,5,1.12499999999998,2.290076335877825,minutes,1.12499999999998
+RQ1,high,G0,B5,total_unmet_energy_kwh,False,20,6.028500000000012,9.439750000000007,-3.411249999999997,-0.5400000000000009,-5.809781249999993,-1.3332000000000017,12,8,0,3.411249999999997,36.13707990148038,kWh,3.411249999999997
+RQ1,high,G0,B5,energy_fulfilment_percentage,False,20,99.18237812443853,98.73756373716667,0.4448143872718511,0.07923842063895847,0.18374397242236484,0.7472470617381609,12,8,0,0.4448143872718511,0.45050168389400375,percentage points,0.4448143872718511
+RQ1,high,G0,B5,left_without_admission,False,20,0.1,0.15,-0.05,0.0,-0.15,0.0,1,19,0,0.05,33.333333333333336,vehicles,0.05
+RQ2,high,G2,G0,realized_service_cost,False,20,0.08382863921475445,0.09023142500224583,-0.006402785787491394,-0.0003906249999999986,-0.013124058363562011,-0.0009791637489449175,10,7,3,0.006402785787491394,7.095959957777493,cost,0.006402785787491394
+RQ2,high,G2,G0,fully_satisfied_percentage,False,20,96.125,96.5,-0.375,0.0,-1.0,0.25,1,16,3,-0.375,-0.38860103626943004,percentage points,-0.375
+RQ2,high,G2,G0,average_wait_all_minutes,False,20,9.0375,9.58125,-0.54375,-0.1875,-1.0504687499999958,-0.1125,10,8,2,0.54375,5.675146771037181,minutes,0.54375
+RQ2,high,G2,G0,p95_wait_all_minutes,False,20,42.93749999999995,47.99999999999996,-5.06250000000001,0.0,-9.37500000000002,-1.4999999999999987,7,13,0,5.06250000000001,10.54687500000003,minutes,5.06250000000001
+RQ2,high,G2,G0,total_unmet_energy_kwh,False,20,6.602000000000009,6.028500000000012,0.573499999999999,0.0,0.04674999999999922,1.1882687499999989,1,13,6,-0.573499999999999,-9.513145890354116,kWh,-0.573499999999999
+RQ2,high,G2,G0,energy_fulfilment_percentage,False,20,99.10534019631136,99.18237812443853,-0.07703792812715449,0.0,-0.16109884778872838,-0.006632060853757838,1,13,6,-0.07703792812715449,-0.07767299956298623,percentage points,-0.07703792812715449
+RQ2,high,G2,G0,left_without_admission,False,20,0.1,0.1,0.0,0.0,0.0,0.0,0,20,0,-0.0,-0.0,vehicles,-0.0
+RQ3,high,G2,G1,realized_service_cost,False,20,0.08382863921475445,0.08614082263250629,-0.0023121834177518346,0.0,-0.005804160795557403,0.0007499172567649103,5,11,4,0.0023121834177518346,2.6841900821124782,cost,0.0023121834177518346
+RQ3,high,G2,G1,fully_satisfied_percentage,False,20,96.125,96.125,0.0,0.0,-0.625,0.5,2,17,1,0.0,0.0,percentage points,0.0
+RQ3,high,G2,G1,average_wait_all_minutes,False,20,9.0375,9.0,0.0375,0.0,-0.13125,0.20625,3,12,5,-0.0375,-0.4166666666666667,minutes,-0.0375
+RQ3,high,G2,G1,p95_wait_all_minutes,False,20,42.93749999999995,44.99999999999996,-2.0625000000000107,0.0,-4.237500000000015,0.03749999999999787,3,16,1,2.0625000000000107,4.5833333333333615,minutes,2.0625000000000107
+RQ3,high,G2,G1,total_unmet_energy_kwh,False,20,6.602000000000009,6.241976571264012,0.36002342873599885,0.0,0.08004685747199747,0.7217990144543986,0,15,5,-0.36002342873599885,-5.767779238285309,kWh,-0.36002342873599885
+RQ3,high,G2,G1,energy_fulfilment_percentage,False,20,99.10534019631136,99.15229434187341,-0.0469541455620444,0.0,-0.09455269847472458,-0.010245628975170718,0,15,5,-0.0469541455620444,-0.04735558150590874,percentage points,-0.0469541455620444
+RQ3,high,G2,G1,left_without_admission,False,20,0.1,0.1,0.0,0.0,0.0,0.0,0,20,0,-0.0,-0.0,vehicles,-0.0
+RQ4,high,G3,G2,realized_service_cost,False,20,0.08644284484424494,0.08382863921475445,0.002614205629490484,0.0,-0.002428612090968806,0.008633790633698466,5,9,6,-0.002614205629490484,-3.1185113512260916,cost,-0.002614205629490484
+RQ4,high,G3,G2,fully_satisfied_percentage,False,20,96.375,96.125,0.25,0.0,0.0,0.625,2,18,0,0.25,0.26007802340702213,percentage points,0.25
+RQ4,high,G3,G2,average_wait_all_minutes,False,20,9.3375,9.0375,0.3,0.0,0.0,0.65625,2,10,8,-0.3,-3.319502074688797,minutes,-0.3
+RQ4,high,G3,G2,p95_wait_all_minutes,False,20,45.07499999999995,42.93749999999995,2.1375000000000064,0.0,-2.0625000000000107,7.012500000000029,3,13,4,-2.1375000000000064,-4.978165938864649,minutes,-2.1375000000000064
+RQ4,high,G3,G2,total_unmet_energy_kwh,False,20,6.254488278202212,6.602000000000009,-0.34751172179779977,0.0,-1.047523443595599,0.31123857124714494,5,13,2,0.34751172179779977,5.263734047225072,kWh,0.34751172179779977
+RQ4,high,G3,G2,energy_fulfilment_percentage,False,20,99.15100753893876,99.10534019631136,0.04566734262738237,0.0,-0.044699724859225395,0.14184571193260598,5,13,2,0.04566734262738237,0.04607959827081253,percentage points,0.04566734262738237
+RQ4,high,G3,G2,left_without_admission,False,20,0.1,0.1,0.0,0.0,0.0,0.0,0,20,0,-0.0,-0.0,vehicles,-0.0
+RQ5,high,G4,G3,realized_service_cost,False,20,0.08878235228129008,0.08644284484424494,0.002339507437045156,0.0,-0.0013619281978552481,0.006240060967622137,6,9,5,-0.002339507437045156,-2.7064211517570294,cost,-0.002339507437045156
+RQ5,high,G4,G3,fully_satisfied_percentage,False,20,95.875,96.375,-0.5,0.0,-1.25,0.125,1,16,3,-0.5,-0.5188067444876784,percentage points,-0.5
+RQ5,high,G4,G3,average_wait_all_minutes,False,20,9.01875,9.3375,-0.31875,0.0,-0.6,-0.09375,8,11,1,0.31875,3.413654618473895,minutes,0.31875
+RQ5,high,G4,G3,p95_wait_all_minutes,False,20,46.49999999999996,45.07499999999995,1.4250000000000043,0.0,-1.4250000000000043,4.275000000000013,1,16,3,-1.4250000000000043,-3.1613976705490976,minutes,-1.4250000000000043
+RQ5,high,G4,G3,total_unmet_energy_kwh,False,20,6.6314080392077885,6.254488278202212,0.3769197610055782,0.0,-0.22405957542670424,1.3012662400779742,4,12,4,-0.3769197610055782,-6.026388478801658,kWh,-0.3769197610055782
+RQ5,high,G4,G3,energy_fulfilment_percentage,False,20,99.09542755467747,99.15100753893876,-0.055579984261289184,0.0,-0.18983085705861366,0.030318710834063387,4,12,4,-0.055579984261289184,-0.056055894580256,percentage points,-0.055579984261289184
+RQ5,high,G4,G3,left_without_admission,False,20,0.1,0.1,0.0,0.0,0.0,0.0,0,20,0,-0.0,-0.0,vehicles,-0.0
+RQ6,high,G5,G4,realized_service_cost,False,20,0.0885238447439465,0.08878235228129008,-0.00025850753734357886,0.0,-0.0025120001463265367,0.0013138362331780696,3,13,4,0.00025850753734357886,0.29116995743089424,cost,0.00025850753734357886
+RQ6,high,G5,G4,fully_satisfied_percentage,False,20,95.625,95.875,-0.25,0.0,-0.75,0.25,1,16,3,-0.25,-0.2607561929595828,percentage points,-0.25
+RQ6,high,G5,G4,average_wait_all_minutes,False,20,9.05625,9.01875,0.0375,0.0,-0.09375,0.1875,1,17,2,-0.0375,-0.41580041580041577,minutes,-0.0375
+RQ6,high,G5,G4,p95_wait_all_minutes,False,20,45.78749999999996,46.49999999999996,-0.7125000000000028,0.0,-2.1750000000000043,0.07499999999999432,2,17,1,0.7125000000000028,1.5322580645161366,minutes,0.7125000000000028
+RQ6,high,G5,G4,total_unmet_energy_kwh,False,20,6.7005422403849675,6.6314080392077885,0.06913420117717875,0.0,-0.13998565127815257,0.292745117999525,2,15,3,-0.06913420117717875,-1.0425267268795266,kWh,-0.06913420117717875
+RQ6,high,G5,G4,energy_fulfilment_percentage,False,20,99.08192943901335,99.09542755467747,-0.01349811566410608,0.0,-0.04536778646570732,0.016385742801702463,2,15,3,-0.01349811566410608,-0.013621330466189555,percentage points,-0.01349811566410608
+RQ6,high,G5,G4,left_without_admission,False,20,0.1,0.1,0.0,0.0,0.0,0.0,0,20,0,-0.0,-0.0,vehicles,-0.0
+RQ7,high,G5,B1,realized_service_cost,False,20,0.0885238447439465,0.0892222837878211,-0.0006984390438745889,0.0,-0.008117144903597986,0.006800709739107231,8,6,6,0.0006984390438745889,0.7828078527282959,cost,0.0006984390438745889
+RQ7,high,G5,B1,fully_satisfied_percentage,False,20,95.625,94.125,1.5,0.0,0.375,3.0,5,15,0,1.5,1.593625498007968,percentage points,1.5
+RQ7,high,G5,B1,average_wait_all_minutes,False,20,9.05625,9.61875,-0.5625,-0.1875,-1.0125,-0.15,10,8,2,0.5625,5.847953216374269,minutes,0.5625
+RQ7,high,G5,B1,p95_wait_all_minutes,False,20,45.78749999999996,42.74999999999996,3.037499999999997,0.0,-2.8125000000000107,9.637500000000006,3,13,4,-3.037499999999997,-7.105263157894737,minutes,-3.037499999999997
+RQ7,high,G5,B1,total_unmet_energy_kwh,False,20,6.7005422403849675,7.375071428571443,-0.6745291881864762,0.0,-2.236788240839666,0.7172676341527296,4,12,4,0.6745291881864762,9.146069902093585,kWh,0.6745291881864762
+RQ7,high,G5,B1,energy_fulfilment_percentage,False,20,99.08192943901335,99.00106967804473,0.08085976096864514,0.0,-0.11024053631102837,0.29448133754356143,4,12,4,0.08085976096864514,0.08167564373961228,percentage points,0.08085976096864514
+RQ7,high,G5,B1,left_without_admission,False,20,0.1,0.4,-0.3,0.0,-0.6,-0.05,4,16,0,0.3,75.0,vehicles,0.3
+RQ7,high,G5,B2,realized_service_cost,False,20,0.0885238447439465,0.09166691829853851,-0.003143073554592002,0.0,-0.01295346462194759,0.006033713691992384,5,8,7,0.003143073554592002,3.4287981017925344,cost,0.003143073554592002
+RQ7,high,G5,B2,fully_satisfied_percentage,False,20,95.625,95.375,0.25,0.0,-0.375,1.0,3,15,2,0.25,0.2621231979030144,percentage points,0.25
+RQ7,high,G5,B2,average_wait_all_minutes,False,20,9.05625,8.68125,0.375,0.0,-0.09375,0.9375,3,10,7,-0.375,-4.319654427645788,minutes,-0.375
+RQ7,high,G5,B2,p95_wait_all_minutes,False,20,45.78749999999996,47.62499999999993,-1.8374999999999815,0.0,-9.074999999999998,5.250000000000042,5,11,4,1.8374999999999815,3.8582677165354,minutes,1.8374999999999815
+RQ7,high,G5,B2,total_unmet_energy_kwh,False,20,6.7005422403849675,8.938766581632661,-2.2382243412476948,0.0,-4.4534355941498704,-0.3349929373364779,7,11,2,2.2382243412476948,25.039521065991234,kWh,2.2382243412476948
+RQ7,high,G5,B2,energy_fulfilment_percentage,False,20,99.08192943901335,98.80006730036534,0.2818621386480039,0.0,0.04040362892264985,0.5619992222802681,7,11,2,0.2818621386480039,0.2852853711031446,percentage points,0.2818621386480039
+RQ7,high,G5,B2,left_without_admission,False,20,0.1,0.1,0.0,0.0,0.0,0.0,0,20,0,-0.0,-0.0,vehicles,-0.0
+RQ7,high,G5,B3,realized_service_cost,False,20,0.0885238447439465,0.10651912059708916,-0.017995275853142693,-0.00039062500000000035,-0.02984769264338507,-0.007234405662043772,10,8,2,0.017995275853142693,16.89393955964977,cost,0.017995275853142693
+RQ7,high,G5,B3,fully_satisfied_percentage,False,20,95.625,95.125,0.5,0.0,-0.5,2.0,3,14,3,0.5,0.5256241787122208,percentage points,0.5
+RQ7,high,G5,B3,average_wait_all_minutes,False,20,9.05625,10.44375,-1.3875,-0.375,-2.30625,-0.5625,11,8,1,1.3875,13.285457809694794,minutes,1.3875
+RQ7,high,G5,B3,p95_wait_all_minutes,False,20,45.78749999999996,56.92499999999997,-11.137500000000006,0.0,-18.45000000000002,-4.537499999999998,9,11,0,11.137500000000006,19.56521739130437,minutes,11.137500000000006
+RQ7,high,G5,B3,total_unmet_energy_kwh,False,20,6.7005422403849675,7.249291666666672,-0.5487494262817043,0.0,-2.6173335846003627,0.9636905129186347,3,11,6,0.5487494262817043,7.569697172000077,kWh,0.5487494262817043
+RQ7,high,G5,B3,energy_fulfilment_percentage,False,20,99.08192943901335,99.0362354757277,0.045693963285672365,0.0,-0.1464601166354163,0.28823801062281285,3,11,6,0.045693963285672365,0.046138631043656016,percentage points,0.045693963285672365
+RQ7,high,G5,B3,left_without_admission,False,20,0.1,0.3,-0.2,0.0,-0.45,0.0,3,17,0,0.2,66.66666666666667,vehicles,0.2
+RQ7,high,G5,B4,realized_service_cost,False,20,0.0885238447439465,0.09560682326604501,-0.007082978522098505,-0.0015625000000000014,-0.01614917210333672,0.0012500328312804471,13,5,2,0.007082978522098505,7.4084445859985415,cost,0.007082978522098505
+RQ7,high,G5,B4,fully_satisfied_percentage,False,20,95.625,93.875,1.75,0.0,0.5,3.1281249999999545,8,11,1,1.75,1.8641810918774966,percentage points,1.75
+RQ7,high,G5,B4,average_wait_all_minutes,False,20,9.05625,10.125,-1.06875,-0.75,-1.5,-0.65625,15,5,0,1.06875,10.555555555555557,minutes,1.06875
+RQ7,high,G5,B4,p95_wait_all_minutes,False,20,45.78749999999996,46.42499999999996,-0.6375000000000071,0.0,-7.200000000000017,5.9625,4,13,3,0.6375000000000071,1.373182552504055,minutes,0.6375000000000071
+RQ7,high,G5,B4,total_unmet_energy_kwh,False,20,6.7005422403849675,7.850250000000014,-1.1497077596150467,-2.7755575615628914e-17,-2.9286123794673844,0.3909210220789569,7,9,4,1.1497077596150467,14.645492304258395,kWh,1.1497077596150467
+RQ7,high,G5,B4,energy_fulfilment_percentage,False,20,99.08192943901335,98.94204418348873,0.13988525552462433,0.0,-0.06630610225354301,0.367565979060429,7,9,4,0.13988525552462433,0.14138100408073853,percentage points,0.13988525552462433
+RQ7,high,G5,B4,left_without_admission,False,20,0.1,0.4,-0.3,0.0,-0.6,-0.05,4,16,0,0.3,75.0,vehicles,0.3
+RQ7,high,G5,B5,realized_service_cost,False,20,0.0885238447439465,0.09579193255133323,-0.007268087807386704,0.0,-0.019567762839660954,0.003553451941157563,8,7,5,0.007268087807386704,7.587369430606135,cost,0.007268087807386704
+RQ7,high,G5,B5,fully_satisfied_percentage,False,20,95.625,95.0,0.625,0.0,-0.125,1.375,6,12,2,0.625,0.6578947368421053,percentage points,0.625
+RQ7,high,G5,B5,average_wait_all_minutes,False,20,9.05625,9.28125,-0.225,0.0,-0.75,0.2625,7,8,5,0.225,2.4242424242424243,minutes,0.225
+RQ7,high,G5,B5,p95_wait_all_minutes,False,20,45.78749999999996,49.12499999999993,-3.337499999999982,0.0,-11.437499999999991,4.200937500000004,7,9,4,3.337499999999982,6.793893129770966,minutes,3.337499999999982
+RQ7,high,G5,B5,total_unmet_energy_kwh,False,20,6.7005422403849675,9.439750000000007,-2.7392077596150406,-5.551115123125783e-17,-5.432728755347975,-0.40342586609405057,9,9,2,2.7392077596150406,29.017799831722645,kWh,2.7392077596150406
+RQ7,high,G5,B5,energy_fulfilment_percentage,False,20,99.08192943901335,98.73756373716667,0.3443657018466837,0.0,0.04725068762187324,0.6867361527636264,9,9,2,0.3443657018466837,0.348768684189296,percentage points,0.3443657018466837
+RQ7,high,G5,B5,left_without_admission,False,20,0.1,0.15,-0.05,0.0,-0.15,0.0,1,19,0,0.05,33.333333333333336,vehicles,0.05
+RQ7,high,G5,B6,realized_service_cost,False,20,0.0885238447439465,0.11049528621297203,-0.021971441469025528,-0.002031249999999976,-0.03520146128013463,-0.009915995275842686,12,6,2,0.021971441469025528,19.884505685316835,cost,0.021971441469025528
+RQ7,high,G5,B6,fully_satisfied_percentage,False,20,95.625,94.75,0.875,0.0,-0.375,2.625,5,12,3,0.875,0.9234828496042217,percentage points,0.875
+RQ7,high,G5,B6,average_wait_all_minutes,False,20,9.05625,10.6875,-1.63125,-1.125,-2.5125,-0.84375,13,7,0,1.63125,15.263157894736842,minutes,1.63125
+RQ7,high,G5,B6,p95_wait_all_minutes,False,20,45.78749999999996,59.13749999999997,-13.350000000000009,-0.3749999999999787,-21.262500000000028,-6.037499999999998,10,10,0,13.350000000000009,22.574508560558048,minutes,13.350000000000009
+RQ7,high,G5,B6,total_unmet_energy_kwh,False,20,6.7005422403849675,7.145000000000006,-0.444457759615038,0.0,-2.2414784747556484,0.9194100316940182,5,9,6,0.444457759615038,6.220542471868966,kWh,0.444457759615038
+RQ7,high,G5,B6,energy_fulfilment_percentage,False,20,99.08192943901335,99.04805344675698,0.03387599225637743,0.0,-0.14001872431795873,0.24423933850810672,5,9,6,0.03387599225637743,0.03420157295124167,percentage points,0.03387599225637743
+RQ7,high,G5,B6,left_without_admission,False,20,0.1,0.3,-0.2,0.0,-0.45,0.0,3,17,0,0.2,66.66666666666667,vehicles,0.2
+RQ1,stress,G0,B1,realized_service_cost,False,20,0.3634495571262098,0.3701117678172771,-0.006662210691067383,-0.006434592742347617,-0.01635035990289509,0.003129378136544885,14,0,6,0.006662210691067383,1.8000537325137127,cost,0.006662210691067383
+RQ1,stress,G0,B1,fully_satisfied_percentage,False,20,78.75,71.5,7.249999999999997,7.5,5.999999999999997,8.416666666666666,20,0,0,7.249999999999997,10.139860139860136,percentage points,7.249999999999997
+RQ1,stress,G0,B1,average_wait_all_minutes,False,20,42.7125,42.375,0.3375,-0.125,-0.8625,1.8875,10,1,9,-0.3375,-0.7964601769911505,minutes,-0.3375
+RQ1,stress,G0,B1,p95_wait_all_minutes,False,20,162.56249999999994,152.55,10.012499999999987,7.875,3.9749999999999885,16.049999999999986,2,6,12,-10.012499999999987,-6.563421828908545,minutes,-10.012499999999987
+RQ1,stress,G0,B1,total_unmet_energy_kwh,False,20,77.16503956145073,91.51154982328168,-14.346510261830966,-14.665225256409308,-19.624492315454,-9.608363624575015,19,0,1,14.346510261830966,15.677267284332489,kWh,14.346510261830966
+RQ1,stress,G0,B1,energy_fulfilment_percentage,False,20,92.80948571844755,91.46424554568071,1.345240172766843,1.3218265863388652,0.9122724009247277,1.8158386051473054,19,0,1,1.345240172766843,1.4707825607056246,percentage points,1.345240172766843
+RQ1,stress,G0,B1,left_without_admission,False,20,0.8,3.95,-3.15,-2.5,-3.95,-2.4,20,0,0,3.15,79.74683544303797,vehicles,3.15
+RQ1,stress,G0,B2,realized_service_cost,False,20,0.3634495571262098,0.37309187039328007,-0.009642313267070405,-0.014067106746667196,-0.022213646753809952,0.002752442047060256,13,0,7,0.009642313267070405,2.5844340314642453,cost,0.009642313267070405
+RQ1,stress,G0,B2,fully_satisfied_percentage,False,20,78.75,80.75,-2.000000000000001,-0.8333333333333286,-4.000000000000001,-0.08333333333333429,6,4,10,-2.000000000000001,-2.476780185758515,percentage points,-2.000000000000001
+RQ1,stress,G0,B2,average_wait_all_minutes,False,20,42.7125,38.5375,4.175,3.875,2.812187500000003,5.7375,2,0,18,-4.175,-10.83360363282517,minutes,-4.175
+RQ1,stress,G0,B2,p95_wait_all_minutes,False,20,162.56249999999994,178.34999999999988,-15.787499999999909,-14.625000000000007,-25.83749999999993,-5.9990624999998845,15,2,3,15.787499999999909,8.851976450798945,minutes,15.787499999999909
+RQ1,stress,G0,B2,total_unmet_energy_kwh,False,20,77.16503956145073,83.57184664583319,-6.40680708438247,-6.470096867289481,-10.33281716598823,-2.3082233328893924,16,0,4,6.40680708438247,7.66622653623259,kWh,6.40680708438247
+RQ1,stress,G0,B2,energy_fulfilment_percentage,False,20,92.80948571844755,92.15802198501325,0.6514637334342979,0.5506019569487677,0.23230955714131613,1.0533511681621586,16,0,4,0.6514637334342979,0.7068985633613523,percentage points,0.6514637334342979
+RQ1,stress,G0,B2,left_without_admission,False,20,0.8,0.15,0.65,0.0,0.25,1.1,0,13,7,-0.65,-433.33333333333337,vehicles,-0.65
+RQ1,stress,G0,B5,realized_service_cost,False,20,0.3634495571262098,0.3808751891778649,-0.017425632051655187,-0.0175904818114396,-0.030531436929796582,-0.0050205411652156145,15,0,5,0.017425632051655187,4.57515547002921,cost,0.017425632051655187
+RQ1,stress,G0,B5,fully_satisfied_percentage,False,20,78.75,80.66666666666666,-1.9166666666666656,0.0,-3.9166666666666665,-7.105427357601002e-16,7,4,9,-1.9166666666666656,-2.376033057851239,percentage points,-1.9166666666666656
+RQ1,stress,G0,B5,average_wait_all_minutes,False,20,42.7125,39.9,2.8125,2.75,1.25,4.6125,5,0,15,-2.8125,-7.048872180451128,minutes,-2.8125
+RQ1,stress,G0,B5,p95_wait_all_minutes,False,20,162.56249999999994,182.0249999999999,-19.462499999999917,-15.374999999999979,-29.662499999999852,-9.524062499999902,18,1,1,19.462499999999917,10.69221260815818,minutes,19.462499999999917
+RQ1,stress,G0,B5,total_unmet_energy_kwh,False,20,77.16503956145073,84.09324771032892,-6.928208148878201,-7.036039061443528,-10.944785897682927,-2.6812561728235176,16,0,4,6.928208148878201,8.238721107244416,kWh,6.928208148878201
+RQ1,stress,G0,B5,energy_fulfilment_percentage,False,20,92.80948571844755,92.1119318722004,0.6975538462471562,0.6349130850121583,0.2610033497963666,1.1090826899323774,16,0,4,0.6975538462471562,0.7572893457657244,percentage points,0.6975538462471562
+RQ1,stress,G0,B5,left_without_admission,False,20,0.8,0.25,0.55,0.0,0.2,1.0,0,15,5,-0.55,-220.00000000000003,vehicles,-0.55
+RQ2,stress,G2,G0,realized_service_cost,False,20,0.3621870016159518,0.3634495571262098,-0.0012625555102579122,0.0017607535645240424,-0.007528542951771677,0.004322089198144316,9,0,11,0.0012625555102579122,0.3473812212734333,cost,0.0012625555102579122
+RQ2,stress,G2,G0,fully_satisfied_percentage,False,20,77.25000000000001,78.75,-1.4999999999999982,-1.6666666666666643,-2.7499999999999973,-0.1666666666666657,3,4,13,-1.4999999999999982,-1.9047619047619027,percentage points,-1.4999999999999982
+RQ2,stress,G2,G0,average_wait_all_minutes,False,20,42.025,42.7125,-0.6875,-0.25,-1.7,0.125,11,1,8,0.6875,1.6095990635059996,minutes,0.6875
+RQ2,stress,G2,G0,p95_wait_all_minutes,False,20,160.42499999999998,162.56249999999994,-2.137500000000011,0.0,-7.012499999999994,2.1750000000000016,6,8,6,2.137500000000011,1.314878892733571,minutes,2.137500000000011
+RQ2,stress,G2,G0,total_unmet_energy_kwh,False,20,76.7167010696575,77.16503956145073,-0.44833849179321106,-0.5925041922026679,-1.8956076744858563,0.9969875289905363,11,0,9,0.44833849179321106,0.5810124563419353,kWh,0.44833849179321106
+RQ2,stress,G2,G0,energy_fulfilment_percentage,False,20,92.84908292934536,92.80948571844755,0.03959721089780714,0.0609355606807469,-0.10556529202747983,0.1812216060287036,11,0,9,0.03959721089780714,0.04266504721072545,percentage points,0.03959721089780714
+RQ2,stress,G2,G0,left_without_admission,False,20,0.9,0.8,0.1,0.0,-0.3,0.45,4,10,6,-0.1,-12.5,vehicles,-0.1
+RQ3,stress,G2,G1,realized_service_cost,False,20,0.3621870016159518,0.36385930760547824,-0.0016723059895264209,-0.0008443323438398764,-0.007379417951345309,0.003709283680154491,11,0,9,0.0016723059895264209,0.45960236678613486,cost,0.0016723059895264209
+RQ3,stress,G2,G1,fully_satisfied_percentage,False,20,77.25000000000001,77.5,-0.24999999999999928,0.0,-1.3333333333333315,0.9166666666666657,6,5,9,-0.24999999999999928,-0.3225806451612894,percentage points,-0.24999999999999928
+RQ3,stress,G2,G1,average_wait_all_minutes,False,20,42.025,41.725,0.3,0.25,-0.0625,0.675,6,3,11,-0.3,-0.7189934092270821,minutes,-0.3
+RQ3,stress,G2,G1,p95_wait_all_minutes,False,20,160.42499999999998,162.74999999999994,-2.3249999999999957,0.0,-5.212500000000002,0.5625000000000113,7,12,1,2.3249999999999957,1.4285714285714264,minutes,2.3249999999999957
+RQ3,stress,G2,G1,total_unmet_energy_kwh,False,20,76.7167010696575,76.4484917117058,0.268209357951722,0.36734109946652893,-1.3829543564752673,1.8768823598507425,9,0,11,-0.268209357951722,-0.3508366900986926,kWh,-0.268209357951722
+RQ3,stress,G2,G1,energy_fulfilment_percentage,False,20,92.84908292934536,92.87631893196374,-0.02723600261839394,-0.036612789488458475,-0.18473247119277328,0.13461295501833448,9,0,11,-0.02723600261839394,-0.029325023786036988,percentage points,-0.02723600261839394
+RQ3,stress,G2,G1,left_without_admission,False,20,0.9,1.0,-0.1,0.0,-0.4,0.25,6,11,3,0.1,10.0,vehicles,0.1
+RQ4,stress,G3,G2,realized_service_cost,False,20,0.36298641753149796,0.3621870016159518,0.0007994159155460714,-0.0007165989241527115,-0.004824956118421124,0.0062531746449717715,11,0,9,-0.0007994159155460714,-0.2207191069749486,cost,-0.0007994159155460714
+RQ4,stress,G3,G2,fully_satisfied_percentage,False,20,77.58333333333334,77.25000000000001,0.33333333333333426,0.0,-0.8333333333333315,1.4166666666666679,9,5,6,0.33333333333333426,0.43149946062567535,percentage points,0.33333333333333426
+RQ4,stress,G3,G2,average_wait_all_minutes,False,20,41.9375,42.025,-0.0875,0.125,-0.7125,0.4625,9,1,10,0.0875,0.2082093991671624,minutes,0.0875
+RQ4,stress,G3,G2,p95_wait_all_minutes,False,20,161.13749999999996,160.42499999999998,0.7125000000000015,0.0,-3.2249999999999917,4.275000000000013,5,8,7,-0.7125000000000015,-0.4441327723235166,minutes,-0.7125000000000015
+RQ4,stress,G3,G2,total_unmet_energy_kwh,False,20,78.75193479564425,76.7167010696575,2.0352337259867292,1.2015616344765618,-0.12448181074361889,4.639808669322169,7,0,13,-2.0352337259867292,-2.6529213295274134,kWh,-2.0352337259867292
+RQ4,stress,G3,G2,energy_fulfilment_percentage,False,20,92.6596456171255,92.84908292934536,-0.1894373122198502,-0.1255274851248771,-0.42052963306533253,0.011198624095028389,7,0,13,-0.1894373122198502,-0.20402712255543204,percentage points,-0.1894373122198502
+RQ4,stress,G3,G2,left_without_admission,False,20,1.0,0.9,0.1,0.0,-0.2,0.35,3,12,5,-0.1,-11.11111111111111,vehicles,-0.1
+RQ5,stress,G4,G3,realized_service_cost,False,20,0.36091165315837725,0.36298641753149796,-0.0020747643731207368,-0.0006073463355513731,-0.009910144435328677,0.005917871546100128,13,0,7,0.0020747643731207368,0.5715818203970953,cost,0.0020747643731207368
+RQ5,stress,G4,G3,fully_satisfied_percentage,False,20,77.41666666666667,77.58333333333334,-0.1666666666666675,0.0,-1.5000000000000007,1.0,6,7,7,-0.1666666666666675,-0.2148227712137497,percentage points,-0.1666666666666675
+RQ5,stress,G4,G3,average_wait_all_minutes,False,20,41.4,41.9375,-0.5375,0.0,-1.1875,0.075,9,4,7,0.5375,1.2816691505216096,minutes,0.5375
+RQ5,stress,G4,G3,p95_wait_all_minutes,False,20,159.63749999999996,161.13749999999996,-1.5,0.0,-6.525000000000017,3.795937499999878,9,6,5,1.5,0.9308820107051433,minutes,1.5
+RQ5,stress,G4,G3,total_unmet_energy_kwh,False,20,80.30842839974119,78.75193479564425,1.5564936040969153,0.7909909675265911,0.2568715072914152,2.879977988723771,6,0,14,-1.5564936040969153,-1.9764512556242677,kWh,-1.5564936040969153
+RQ5,stress,G4,G3,energy_fulfilment_percentage,False,20,92.51297212707235,92.6596456171255,-0.1466734900531513,-0.07032506214234502,-0.27242728875509675,-0.02417460829646508,6,0,14,-0.1466734900531513,-0.1582927379834948,percentage points,-0.1466734900531513
+RQ5,stress,G4,G3,left_without_admission,False,20,1.2,1.0,0.2,0.0,-0.25,0.7,2,13,5,-0.2,-20.0,vehicles,-0.2
+RQ6,stress,G5,G4,realized_service_cost,False,20,0.3654312343089508,0.36091165315837725,0.0045195811505735605,0.0005208333333333315,0.0006189971722908021,0.00858932610008901,7,1,12,-0.0045195811505735605,-1.252268002715405,cost,-0.0045195811505735605
+RQ6,stress,G5,G4,fully_satisfied_percentage,False,20,77.58333333333334,77.41666666666667,0.16666666666666607,0.0,-0.7500000000000018,0.9166666666666661,7,10,3,0.16666666666666607,0.21528525296017145,percentage points,0.16666666666666607
+RQ6,stress,G5,G4,average_wait_all_minutes,False,20,41.3,41.4,-0.1,0.0,-0.325,0.1,9,4,7,0.1,0.24154589371980678,minutes,0.1
+RQ6,stress,G5,G4,p95_wait_all_minutes,False,20,163.87499999999997,159.63749999999996,4.237500000000017,0.0,0.6375000000000093,7.837500000000025,2,11,7,-4.237500000000017,-2.654451491660805,minutes,-4.237500000000017
+RQ6,stress,G5,G4,total_unmet_energy_kwh,False,20,79.70121299149775,80.30842839974119,-0.6072154082434185,0.0,-1.870498330772073,0.6209088056409123,9,3,8,0.6072154082434185,0.7561042101595594,kWh,0.6072154082434185
+RQ6,stress,G5,G4,energy_fulfilment_percentage,False,20,92.5718789227623,92.51297212707235,0.05890679568994841,0.0,-0.05639566135681744,0.1722590822821758,9,3,8,0.05890679568994841,0.06367409276294382,percentage points,0.05890679568994841
+RQ6,stress,G5,G4,left_without_admission,False,20,0.95,1.2,-0.25,0.0,-0.55,0.0,5,14,1,0.25,20.833333333333336,vehicles,0.25
+RQ7,stress,G5,B1,realized_service_cost,True,20,0.3654312343089508,0.3701117678172771,-0.0046805335083264,-0.007670593061855524,-0.012319954703803976,0.0031118119581643967,12,0,8,0.0046805335083264,1.2646270438602112,cost,0.0046805335083264
+RQ7,stress,G5,B1,fully_satisfied_percentage,False,20,77.58333333333334,71.5,6.083333333333333,6.666666666666668,4.749999999999999,7.25,18,2,0,6.083333333333333,8.508158508158507,percentage points,6.083333333333333
+RQ7,stress,G5,B1,average_wait_all_minutes,False,20,41.3,42.375,-1.075,-1.375,-1.65,-0.45,16,0,4,1.075,2.5368731563421827,minutes,1.075
+RQ7,stress,G5,B1,p95_wait_all_minutes,False,20,163.87499999999997,152.55,11.324999999999996,14.625000000000021,6.262499999999983,16.31250000000001,1,3,16,-11.324999999999996,-7.423795476892819,minutes,-11.324999999999996
+RQ7,stress,G5,B1,total_unmet_energy_kwh,False,20,79.70121299149775,91.51154982328168,-11.810336831783951,-12.157391251929027,-16.103437059115564,-7.699485147813076,16,0,4,11.810336831783951,12.905842874031682,kWh,11.810336831783951
+RQ7,stress,G5,B1,energy_fulfilment_percentage,False,20,92.5718789227623,91.46424554568071,1.1076333770815971,1.1034973079489134,0.7142128535974054,1.5079976940125428,16,0,4,1.1076333770815971,1.211001490772045,percentage points,1.1076333770815971
+RQ7,stress,G5,B1,left_without_admission,False,20,0.95,3.95,-3.0,-3.0,-3.651249999999989,-2.35,20,0,0,3.0,75.94936708860759,vehicles,3.0
+RQ7,stress,G5,B2,realized_service_cost,False,20,0.3654312343089508,0.37309187039328007,-0.007660636084329422,-0.008143515133075485,-0.02104986964741525,0.005460289817745376,12,0,8,0.007660636084329422,2.0532841083495774,cost,0.007660636084329422
+RQ7,stress,G5,B2,fully_satisfied_percentage,False,20,77.58333333333334,80.75,-3.166666666666666,-3.3333333333333286,-4.999999999999999,-1.3333333333333328,4,2,14,-3.166666666666666,-3.92156862745098,percentage points,-3.166666666666666
+RQ7,stress,G5,B2,average_wait_all_minutes,False,20,41.3,38.5375,2.7625,2.625,1.875,3.6625,2,0,18,-2.7625,-7.168342523516055,minutes,-2.7625
+RQ7,stress,G5,B2,p95_wait_all_minutes,False,20,163.87499999999997,178.34999999999988,-14.474999999999904,-15.0,-25.313437499999953,-4.087499999999893,15,1,4,14.474999999999904,8.116063919259835,minutes,14.474999999999904
+RQ7,stress,G5,B2,total_unmet_energy_kwh,False,20,79.70121299149775,83.57184664583319,-3.8706336543354567,-4.623359320066825,-7.863428022870036,0.4451856315722999,15,0,5,3.8706336543354567,4.631504280070186,kWh,3.8706336543354567
+RQ7,stress,G5,B2,energy_fulfilment_percentage,False,20,92.5718789227623,92.15802198501325,0.4138569377490519,0.4348753309217912,-0.013040617511929297,0.8148878226132408,15,0,5,0.4138569377490519,0.4490731559064423,percentage points,0.4138569377490519
+RQ7,stress,G5,B2,left_without_admission,False,20,0.95,0.15,0.8,0.0,0.3,1.35,1,10,9,-0.8,-533.3333333333334,vehicles,-0.8
+RQ7,stress,G5,B3,realized_service_cost,False,20,0.3654312343089508,0.4100351809675155,-0.04460394665856483,-0.03645833505959281,-0.062397452046305014,-0.028991816854980482,19,0,1,0.04460394665856483,10.878077962314782,cost,0.04460394665856483
+RQ7,stress,G5,B3,fully_satisfied_percentage,False,20,77.58333333333334,71.5,6.083333333333333,5.833333333333336,3.9166666666666643,8.5,16,2,2,6.083333333333333,8.508158508158507,percentage points,6.083333333333333
+RQ7,stress,G5,B3,average_wait_all_minutes,False,20,41.3,44.8375,-3.5375,-2.375,-5.6375,-1.925,18,0,2,3.5375,7.8896013381655985,minutes,3.5375
+RQ7,stress,G5,B3,p95_wait_all_minutes,False,20,163.87499999999997,180.11249999999995,-16.23749999999997,-15.0,-26.88749999999996,-6.937499999999991,17,1,2,16.23749999999997,9.01519883406203,minutes,16.23749999999997
+RQ7,stress,G5,B3,total_unmet_energy_kwh,False,20,79.70121299149775,92.85645337301591,-13.15524038151816,-9.686723436021794,-21.518547961667046,-6.652399974604324,17,0,3,13.15524038151816,14.16728714446149,kWh,13.15524038151816
+RQ7,stress,G5,B3,energy_fulfilment_percentage,False,20,92.5718789227623,91.3792255914544,1.1926533313078835,0.9165915433062182,0.6341503200419194,1.8747761807434073,17,0,3,1.1926533313078835,1.305169007056477,percentage points,1.1926533313078835
+RQ7,stress,G5,B3,left_without_admission,False,20,0.95,3.65,-2.7,-2.0,-3.65,-1.8,17,3,0,2.7,73.97260273972603,vehicles,2.7
+RQ7,stress,G5,B4,realized_service_cost,False,20,0.3654312343089508,0.37667671385342716,-0.011245479544476454,-0.011543353200451384,-0.019672495371590645,-0.002840308485743696,14,0,6,0.011245479544476454,2.985445909154955,cost,0.011245479544476454
+RQ7,stress,G5,B4,fully_satisfied_percentage,False,20,77.58333333333334,71.16666666666667,6.416666666666667,6.666666666666664,4.833333333333334,7.916666666666667,18,1,1,6.416666666666667,9.01639344262295,percentage points,6.416666666666667
+RQ7,stress,G5,B4,average_wait_all_minutes,False,20,41.3,43.6375,-2.3375,-2.0,-2.9625,-1.725,19,0,1,2.3375,5.35663133772558,minutes,2.3375
+RQ7,stress,G5,B4,p95_wait_all_minutes,False,20,163.87499999999997,154.91249999999997,8.962500000000002,7.125000000000028,3.8999999999999924,14.137500000000006,1,6,13,-8.962500000000002,-5.785524086177683,minutes,-8.962500000000002
+RQ7,stress,G5,B4,total_unmet_energy_kwh,False,20,79.70121299149775,92.33844316774848,-12.637230176250736,-13.946961275329992,-17.046604536371184,-8.251292536680356,16,0,4,12.637230176250736,13.685773490130279,kWh,12.637230176250736
+RQ7,stress,G5,B4,energy_fulfilment_percentage,False,20,92.5718789227623,91.38550903664319,1.1863698861191139,1.3174167071564113,0.7722913467009208,1.6088408948835462,16,0,4,1.1863698861191139,1.2982035101904512,percentage points,1.1863698861191139
+RQ7,stress,G5,B4,left_without_admission,False,20,0.95,4.4,-3.45,-3.0,-4.25,-2.7,20,0,0,3.45,78.4090909090909,vehicles,3.45
+RQ7,stress,G5,B5,realized_service_cost,False,20,0.3654312343089508,0.3808751891778649,-0.015443954868914206,-0.01925316506945951,-0.029026436584081463,-0.002004638476804716,13,0,7,0.015443954868914206,4.05485978287287,cost,0.015443954868914206
+RQ7,stress,G5,B5,fully_satisfied_percentage,False,20,77.58333333333334,80.66666666666666,-3.0833333333333313,-3.3333333333333286,-4.999999999999997,-1.2499999999999964,5,2,13,-3.0833333333333313,-3.822314049586775,percentage points,-3.0833333333333313
+RQ7,stress,G5,B5,average_wait_all_minutes,False,20,41.3,39.9,1.4,1.375,0.3625,2.5125,5,2,13,-1.4,-3.5087719298245617,minutes,-1.4
+RQ7,stress,G5,B5,p95_wait_all_minutes,False,20,163.87499999999997,182.0249999999999,-18.14999999999991,-15.749999999999957,-28.912499999999937,-7.462499999999953,16,0,4,18.14999999999991,9.971157807993363,minutes,18.14999999999991
+RQ7,stress,G5,B5,total_unmet_energy_kwh,False,20,79.70121299149775,84.09324771032892,-4.392034718831188,-5.802553416735783,-8.434756761341811,-0.03383100967783714,16,0,4,4.392034718831188,5.222814956511339,kWh,4.392034718831188
+RQ7,stress,G5,B5,energy_fulfilment_percentage,False,20,92.5718789227623,92.1119318722004,0.4599470505619102,0.5031022337310063,0.03298786904567554,0.8608230832764479,16,0,4,0.4599470505619102,0.49933493002845525,percentage points,0.4599470505619102
+RQ7,stress,G5,B5,left_without_admission,False,20,0.95,0.25,0.7,0.0,0.25,1.2,1,10,9,-0.7,-280.0,vehicles,-0.7
+RQ7,stress,G5,B6,realized_service_cost,False,20,0.3654312343089508,0.41269636519741093,-0.04726513088846016,-0.04361854456652353,-0.06649679810382053,-0.030466830403657146,18,0,2,0.04726513088846016,11.452761612245158,cost,0.04726513088846016
+RQ7,stress,G5,B6,fully_satisfied_percentage,False,20,77.58333333333334,71.41666666666666,6.166666666666666,5.833333333333336,3.9166666666666643,8.666666666666666,17,1,2,6.166666666666666,8.634772462077013,percentage points,6.166666666666666
+RQ7,stress,G5,B6,average_wait_all_minutes,False,20,41.3,45.8375,-4.5375,-3.125,-6.9625,-2.825,20,0,0,4.5375,9.899100081810744,minutes,4.5375
+RQ7,stress,G5,B6,p95_wait_all_minutes,False,20,163.87499999999997,180.37499999999994,-16.499999999999954,-15.0,-27.037499999999945,-7.312499999999966,18,0,2,16.499999999999954,9.147609147609126,minutes,16.499999999999954
+RQ7,stress,G5,B6,total_unmet_energy_kwh,False,20,79.70121299149775,93.12208248503255,-13.420869493534815,-8.695616941285046,-21.92226650371203,-6.798442400412524,18,0,2,13.420869493534815,14.41212345706717,kWh,13.420869493534815
+RQ7,stress,G5,B6,energy_fulfilment_percentage,False,20,92.5718789227623,91.35846078398058,1.2134181387817171,0.818846667121349,0.6395831018754423,1.9188232524248616,18,0,2,1.2134181387817171,1.3281945956279577,percentage points,1.2134181387817171
+RQ7,stress,G5,B6,left_without_admission,False,20,0.95,3.7,-2.75,-2.0,-3.85,-1.75,16,4,0,2.75,74.32432432432432,vehicles,2.75
