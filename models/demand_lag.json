@@ -1,0 +1,102 @@
+{
+  "task": "demand_lag",
+  "model_id": "rf_deeper",
+  "model_family": "random_forest",
+  "selected": true,
+  "is_statistical_reference": false,
+  "target": "session_start_count",
+  "target_unit": "recorded session starts per interval",
+  "input_features": [
+    "hour",
+    "minute",
+    "day_of_week",
+    "month",
+    "is_weekend",
+    "hour_sin",
+    "hour_cos",
+    "day_of_week_sin",
+    "day_of_week_cos",
+    "count_lag_1",
+    "count_lag_4",
+    "count_lag_96",
+    "count_lag_672",
+    "count_rolling_mean_4",
+    "count_rolling_mean_96"
+  ],
+  "categorical_features": [],
+  "hyperparameters": {
+    "bootstrap": true,
+    "categorical_features": null,
+    "ccp_alpha": 0.0,
+    "criterion": "squared_error",
+    "max_depth": 12,
+    "max_features": 1.0,
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 30,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 100,
+    "n_jobs": 1,
+    "oob_score": false,
+    "random_state": 42,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "random_seed": 42,
+  "selection_metric": "rmse",
+  "high_target_threshold": 2.0,
+  "windows": {
+    "train_start": "2021-10-01",
+    "selection_start": "2022-06-01",
+    "calibration_start": "2022-07-01",
+    "test_start": "2022-08-01",
+    "test_stop": "2022-09-30",
+    "test_label_cutoff": "2022-10-01"
+  },
+  "partition_counts": [
+    {
+      "partition": "train",
+      "eligible_rows": 22656
+    },
+    {
+      "partition": "selection",
+      "eligible_rows": 2880
+    },
+    {
+      "partition": "calibration",
+      "eligible_rows": 2976
+    },
+    {
+      "partition": "test",
+      "eligible_rows": 5760
+    }
+  ],
+  "dataset": "data/processed/demand_forecasting.csv",
+  "dataset_sha256": "ebd29b84a08f8eeedd627fcb00e7a2b33f0cb9a97e1c59529188dff2407e8c93",
+  "dataset_scope": "Pooled South Korean public area and public parking lot cohort, charger speed class 0.",
+  "prediction_assumption": "One-step pooled recorded starts with observed preceding intervals and immediate event visibility.",
+  "limitations": "Venue and charger metadata must be known at issue time for session models. The original file does not identify physical sites, actual vehicle arrivals, requests or deadlines.",
+  "software_versions": {
+    "python": "3.12.6",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit_learn": "1.10.0",
+    "joblib": "1.6.0"
+  },
+  "forecast_settings": {
+    "interval_minutes": 15,
+    "lags": [
+      1,
+      4,
+      96,
+      672
+    ],
+    "rolling_windows": [
+      4,
+      96
+    ]
+  }
+}
