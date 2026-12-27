@@ -2,13 +2,27 @@
 
 Undergraduate Computational Intelligence coursework for **CM4607**.
 
-## Aim
+## Project overview
 
-Build and evaluate a Python prototype for deciding which electric vehicles to admit from a queue and how much charging power to allocate to each connected vehicle. The study will examine whether forecasts and a Genetic Algorithm improve outcomes such as waiting time and energy shortfall at departure when demand is uncertain and station capacity is limited.
+This completed research prototype decides which electric vehicles to admit from a queue and how much power to allocate to each connected vehicle. It evaluates whether forecasts and a genetic algorithm improve charging service under uncertain demand and limited capacity. The evidence comes from a historically informed synthetic station with eight charging points and a 50 kW supply.
+
+## Install and explore
+
+For the coursework demonstration, use the `EV_Charging_Optimisation_Software.zip` asset, once published, on the [GitHub Releases page](https://github.com/RavinduP/EV-Charging-Optimisation/releases). The custom asset includes the reviewed model binaries and saved evidence. The GitHub source download contains the tracked repository files. See [START_HERE.md](START_HERE.md) and the [submission user guide](docs/submission_user_guide.md).
+
+Extract the software ZIP and run these commands from its project folder in Windows CMD. Setup uses CPython 3.12 x64 and a package index or compatible wheel cache. The verified interpreter is CPython 3.12.6.
+
+```cmd
+setup.bat
+run_dashboard.bat
+run_tests.bat
+```
+
+Open the local URL printed by Streamlit. The extracted ZIP supports browsing all three saved evaluation suites, station replay, historical model summaries, uncertainty summaries and the archived GA demonstration. New forecasts, live GA, new station runs and the row-level historical prediction charts require the authorised files specified in the guide and the ZIP manifest. A Git checkout needs the reviewed archive artifacts as well. Use the [workspace artifact map](docs/reproducibility_manifest.md) and the [clean-extraction verification](reports/clean_environment_verification.md) to choose the appropriate setup.
 
 ## Dataset
 
-The raw file is [data/raw/ev_charging_transactions.csv](data/raw/ev_charging_transactions.csv). The audit matched it to the published South Korean `ChargingRecords.csv` using the repository’s file size and checksum. It contains 72,856 session records with 13 columns and no physical station identifier. [Dataset release metadata](https://api.figshare.com/v2/articles/22495141).
+The local research input, `data/raw/ev_charging_transactions.csv`, matches the versioned South Korean `ChargingRecords.csv` by size and checksum. It contains 72,856 session records with 13 columns and no physical station identifier. The raw input stays outside Git and the software ZIP. [Versioned dataset metadata](https://api.figshare.com/v2/articles/22495141/versions/1)
 
 The [dataset analysis](reports/dataset_analysis.md) documents the recorded session events, delivered energy, duration discrepancies and limitations for queue modelling. The raw CSV is kept read-only during development, with derived or synthetic data written separately.
 
@@ -30,7 +44,7 @@ The [dataset analysis](reports/dataset_analysis.md) documents the recorded sessi
 
 These are academic assumptions for the virtual station. Edit [config/station_config.json](config/station_config.json) to change them.
 
-## Proposed architecture
+## System architecture
 
 | Component | Role |
 | --- | --- |
@@ -42,7 +56,7 @@ These are academic assumptions for the virtual station. Edit [config/station_con
 | Genetic Algorithm | Search jointly for queue priorities and power allocations. Evaluate candidate decisions in the simulator using the forecasts and information available at decision time. |
 | Experiment analysis | Compare policies on matched scenarios using measures such as wait time, energy shortfall at departure and station power utilisation. Record settings and seeds and visualise observed results. |
 
-The proposed stack is Python, Pandas, NumPy, Scikit-learn, DEAP, Matplotlib, Seaborn and Git.
+The implementation uses Python, pandas, NumPy, scikit-learn, joblib and DEAP. Matplotlib and seaborn produce research figures. Streamlit and Plotly power the dashboard, and pytest runs the verification suite. The [system architecture](docs/system_architecture.md) shows how the independent actual-request generator keeps future realised arrivals hidden from the rolling controller.
 
 ## Project structure
 
@@ -89,9 +103,22 @@ The requirements cover exploration, simulation, prediction and optimisation. Sci
 7. **Optimisation.** Evolve six continuous queue and power weights for one decision context using a fixed forecast bank.
 8. **Rolling integration.** Combine frozen forecasts, the GA and the simulator. Evaluate matched realised development days and document the results.
 9. **Final evaluation.** Assess the fixed methods on held-out simulation seeds 1000–1019.
-10. **Research dashboard.** Present the study, final outcomes and evidence in Streamlit. Phase 10B adds station replay, development simulation, frozen forecasting and a quick GA demonstration.
+10. **Research dashboard and architecture.** Phase 10A built the Streamlit foundation. Phase 10B added station replay, development simulation, forecasting and the quick GA demonstration. Phase 10C documented the architecture and verified the dashboard.
+11. **Model improvement.** Phase 11A audited features, Phase 11B compared candidates on chronological folds, and Phase 11C refitted the selected models and matched controls.
+12. **Versioned ML–GA evaluation.** Phase 12A recalibrated uncertainty, Phase 12B integrated the providers and ran the seed-42 pilot, and Phase 12C evaluated all seven policies on independent synthetic seeds.
+13. **Final dashboard.** Phase 13A integrated the saved research evidence. Phase 13B checked the live and offline workflows, archive integrity and demonstration portability.
+14. **Documentation and packaging.** Phase 14A records the implemented architecture, algorithms, evaluation protocol and Part A evidence. Phase 14B verified the software ZIP from a clean Windows extraction. [Packaging report](reports/submission_packaging_report.md)
+
+## Final technical documentation
+
+- [System architecture](docs/system_architecture.md) and [module specifications](docs/module_specifications.md)
+- [Algorithm methodology](docs/algorithm_methodology.md) and [experimental methodology](docs/experimental_methodology.md)
+- [Part A traceability](docs/coursework_requirements_traceability.md) and [diagram index](docs/diagrams/README.md)
+- [Technical documentation verification report](reports/final_technical_documentation.md)
 
 ## Current status
+
+The independent Phase 12C study completed 280 policy runs across 40 synthetic request sets. The preregistered stress-demand G5-E minus G5-R mean cost difference was −0.000205 with a 95% paired interval of [−0.008535, +0.008561]. The interval spans zero. Under stress, G5-E left less energy unmet than FCFS with capped equal share, while the P95 wait was longer. The two final evaluations recorded zero physical constraint violations. The results describe a synthetic station with fixed capacity and pooled historical charging proxies. [Independent evaluation](reports/improved_ml_ga_evaluation.md)
 
 The final Phase 9 evaluation completed all 960 held-out runs across 20 seeds, four demand levels and 12 methods. Under stress, the proposed G5 method had slightly lower average composite cost than first-come, first-served with capped equal share. The primary paired interval included zero. G5 satisfied more customers and left less energy unmet, while its P95 wait was longer. See the [final evaluation report](reports/final_evaluation_report.md).
 
@@ -265,12 +292,11 @@ The runner is serial by default. Use `--workers 8` to run eight independent case
 
 ## Run the research dashboard
 
-From the project root in Windows CMD, install the demo dependencies in the existing virtual environment and start Streamlit. Open the local URL printed in the terminal.
+For a research checkout with the required saved artifacts restored, use the pinned setup and launcher from the project root in Windows CMD. Open the local URL printed in the terminal.
 
 ```cmd
-cd /d C:\EV_Charging_Optimisation
-.venv\Scripts\python.exe -m pip install -r requirements.txt -r requirements-demo.txt
-.venv\Scripts\python.exe -m streamlit run dashboard/app.py
+setup.bat
+run_dashboard.bat
 ```
 
 **Research Overview** describes the dataset, virtual station and evaluated workload. **Experimental Results** lets you select the original Phase 9 study, the seed-42 Phase 12B pilot, or the independent Phase 12C study before filtering and downloading saved outcomes. The independent view shows the preregistered stress comparison, paired intervals and realised risk tails. **Research Findings** explains the observed trade-offs.
@@ -280,7 +306,17 @@ cd /d C:\EV_Charging_Optimisation
 - **Machine Learning** shows the original historical evaluations and figures, Phase 11B validation rankings, Phase 11C matched historical comparisons and Phase 12A uncertainty diagnostics. An explicit forecast action loads the selected frozen A2, energy and duration pipelines. The statistical mode substitutes weekday and time-slot counts for predicted arrivals. A1 requires recent observed arrivals and remains a historical diagnostic.
 - **Genetic Algorithm** shows the archived Phase 7 full and quick comparisons. An explicit quick action runs the original DEAP search and matched random comparator on the Phase 7 fixture. The new comparison stays in the dashboard session. Fitness measures the forecast bank for that decision.
 
-Restore the local Phase 9 archive, the Phase 11–12 results, and the frozen model and calibration artifacts to see every view. The dashboard reads the saved evidence directly. The [dashboard integration guide](reports/final_dashboard_integration.md) maps the source files and documents acceptance checks.
+The dashboard reads the saved evidence directly. A research checkout needs the local Phase 9 archive, the Phase 11–12 results and the corresponding model artifacts. Restore session inputs only for the features that need them. [Dashboard integration guide](reports/final_dashboard_integration.md) · [Authorised restoration](docs/submission_user_guide.md#restore-authorised-inputs-locally)
+
+Use `run_tests.bat` for the coursework ZIP test scope. For a research checkout with all authorised test inputs restored, run the full suite from Windows CMD.
+
+~~~cmd
+.venv\Scripts\python.exe -m pytest tests/test_dashboard.py tests/test_dashboard_interactive.py tests/test_dashboard_research.py -v
+.venv\Scripts\python.exe -m pytest tests -q
+.venv\Scripts\python.exe -m pip check
+~~~
+
+See the [final QA report](reports/final_dashboard_qa_report.md), [demonstration checklist](docs/demo_acceptance_checklist.md) and [reproducibility manifest](docs/reproducibility_manifest.md).
 
 | Dashboard module | Purpose |
 | --- | --- |
@@ -296,7 +332,7 @@ Restore the local Phase 9 archive, the Phase 11–12 results, and the frozen mod
 
 The [original dashboard registry](dashboard/assets/registry.json) supplies the archived station and Phase 9 results. The evaluation suite selector uses separate archives because the pilot and independent study have different seed populations and result schemas.
 
-The demonstrations use the existing station simulator, rolling controller, forecast generator and GA. Forecast generation and the GA demonstration use the registered original model and calibration paths. A later model version needs its own calibration and demonstration artifacts before it can run forecasts in this dashboard.
+The forecast form and the rolling G4/G5 station simulation default to the original models and accept an explicit alternative provider with its matching calibration artifacts. The standalone quick GA demonstration uses the original provider.
 
 ```cmd
 .venv\Scripts\python.exe -W error -m unittest discover -s tests -v
