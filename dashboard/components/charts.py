@@ -10,7 +10,9 @@ BLUE = "#426a91"
 TEAL = "#077b7b"
 METHOD_COLORS = {"B1": "#31587e", "B2": "#567f9e", "B3": "#608098", "B4": "#6f516d",
                  "B5": "#8c6485", "B6": "#785e88", "G0": "#466a62", "G1": "#467e62",
-                 "G2": "#2c7e94", "G3": "#667837", "G4": "#815aa2", "G5": "#007b76"}
+                 "G2": "#2c7e94", "G3": "#667837", "G4": "#815aa2", "G5": "#007b76",
+                 "G4-O": "#7594b0", "G5-O": "#325778", "G4-R": "#9e85af", "G5-R": "#69517f",
+                 "G4-E": "#439385", "G5-E": "#08776a"}
 
 
 def light_figure(data=None):
@@ -62,7 +64,9 @@ def seed_chart(frame, metric_key):
     for method, group in frame.sort_values("seed").groupby("method", sort=False):
         label = short_name(method)
         figure.add_scatter(x=group["seed"].tolist(), y=group[metric_key].tolist(), mode="lines+markers",
-                           marker=dict(size=6), line=dict(color=METHOD_COLORS.get(label, BLUE), width=1.6), name=label,
+                           marker=dict(size=6, symbol="diamond" if label.startswith("G5") else "circle"),
+                           line=dict(color=METHOD_COLORS.get(label, BLUE), width=1.6,
+                                     dash="dash" if label.startswith("G5") else "solid"), name=label,
                            hovertemplate=f"Seed %{{x}}<br>%{{y:.{metric.digits}f}} {metric.unit}<extra>{label}</extra>")
     _style(figure, "Simulation seed", metric.axis_label, legend=True)
     figure.update_layout(margin=dict(l=8, r=16, t=35, b=38))
@@ -98,6 +102,33 @@ def runtime_chart(frame, *, log=False):
 def render(figure, key, *, alt=None):
     st.plotly_chart(figure, key=key, width="stretch", theme=None, alt=alt,
                     config={"displaylogo": False, "responsive": True, "modeBarButtonsToRemove": ["lasso2d", "select2d"]})
+
+
+def points(frame, category, value, units, *, height=270):
+    labels = frame[category].tolist()
+    figure = light_figure(go.Scatter(
+        x=frame[value].tolist(), y=labels, mode="markers",
+        marker=dict(size=10, color=[METHOD_COLORS.get(label, TEAL) for label in labels]),
+        hovertemplate="%{y}<br>%{x:.5g}<extra></extra>",
+    ))
+    _style(figure, units, height=height)
+    figure.update_yaxes(categoryorder="array", categoryarray=list(reversed(labels)))
+    return figure
+
+
+def primary_seed_chart(frame):
+    rows = frame.sort_values("seed")
+    figure = light_figure()
+    for name, color, symbol in (("win", TEAL, "triangle-down"), ("tie", "#626975", "circle"),
+                                ("loss", "#9a502e", "triangle-up")):
+        group = rows[rows["candidate_outcome"].eq(name)]
+        if not group.empty:
+            figure.add_scatter(x=group.seed.tolist(), y=group.difference.tolist(), name=name.title(), mode="markers",
+                               marker=dict(color=color, size=10, symbol=symbol),
+                               hovertemplate="Seed %{x}<br>Cost difference %{y:+.6f}<extra>%{fullData.name}</extra>")
+    figure.add_hline(y=0, line_color="#536c82", line_width=1, line_dash="dash")
+    figure.update_xaxes(tickmode="linear", dtick=2, tickformat="d")
+    return _style(figure, "Matched stress-demand seed", "G5-E minus G5-R realised cost", legend=True)
 
 
 def lines(x, series, xlabel, ylabel, *, height=315, step=False):

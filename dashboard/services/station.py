@@ -16,6 +16,7 @@ from src.forecast_scenarios import validate_forecast_seed
 from src.genetic_algorithm import GAConfig
 from src.integration_experiments import BASELINE_BY_ID, DEFAULT_METHODS, ROLLING_BY_ID, realised_metrics, run_realised_day
 from src.metrics import vehicle_results
+from src.ml_experiments.forecast_provider import DEFAULT as ORIGINAL_PROVIDER, VERSIONS
 from src.rolling_controller import RollingController
 from src.rolling_optimizer import ForecastCache, RollingConfig
 from src.scenario_generator import DEMAND_LEVELS, generate_informed_scenario, load_training_calibration
@@ -26,6 +27,13 @@ INTERVAL_COLUMNS = ("interval_start", "interval_end", "allocated_power_kw", "con
 ALLOCATION_COLUMNS = ("interval_start", "charger_id", "vehicle_id", "allocated_power_kw",
                       "remaining_before_kwh", "delivered_energy_kwh")
 TRACE_NAMES = ("representative_intervals.csv", "representative_allocations.csv", "vehicle_outcomes.csv")
+VERSIONED_METHODS = tuple(method for method in ROLLING_BY_ID if method.startswith(("G4_", "G5_")))
+
+
+def validate_development_seed(seed):
+    validate_forecast_seed(seed)
+    if 2000 <= seed <= 2019:
+        raise ValueError("Choose a development seed outside 2000–2019. These seeds are reserved for Phase 12C.")
 
 
 @dataclass
@@ -40,6 +48,7 @@ class StationRun:
     elapsed_seconds: float | None = None
     metrics: dict | None = None
     output_path: Path | None = None
+    model_version: str | None = None
 
     @property
     def boundaries(self):
@@ -141,11 +150,14 @@ def frame_at(run, step):
 
 
 def run_development(scenario, method, seed, profile, station, get_forecaster, *,
-                    output_dir=ROOT / "outputs/results/dashboard_development/simulation", progress=None):
-    """Run a single explicitly requested case using the original policy APIs."""
-    validate_forecast_seed(seed)
+                    model_version=ORIGINAL_PROVIDER, output_dir=ROOT / "outputs/results/dashboard_development/simulation",
+                    progress=None):
+    """Run a development case using the selected saved forecast provider and rolling policy."""
+    validate_development_seed(seed)
     if scenario not in DEMAND_LEVELS or method not in DEFAULT_METHODS or profile not in ("quick", "rolling"):
         raise ValueError("Select a supported scenario, policy and development budget.")
+    if model_version not in VERSIONS or (model_version != ORIGINAL_PROVIDER and method not in VERSIONED_METHODS):
+        raise ValueError("Refitted and experimental forecast providers are available for G4 and G5.")
     start = perf_counter()
     if progress:
         progress(0.02, "Loading training calibration")
@@ -155,6 +167,7 @@ def run_development(scenario, method, seed, profile, station, get_forecaster, *,
     base = GAConfig.from_json(ROOT / "config/ga_config.json")
     controller = None
     budget_details = None
+    active_model = None
     if method in BASELINE_BY_ID:
         policy = BASELINE_BY_ID[method]
         queue, power = policy.queue_policy, policy.power_policy
@@ -165,7 +178,15 @@ def run_development(scenario, method, seed, profile, station, get_forecaster, *,
         spec = ROLLING_BY_ID[method]
         if progress and spec.forecast_mode is not None:
             progress(0.06, "Loading frozen forecasts")
-        forecaster = get_forecaster() if spec.forecast_mode is not None else None
+        forecaster = None
+        if spec.forecast_mode is not None:
+            active_model = model_version
+            if model_version == ORIGINAL_PROVIDER:
+                forecaster = get_forecaster()
+            else:
+                from dashboard.services.demonstrations import versioned_forecaster
+
+                forecaster = versioned_forecaster(station, model_version)
         forecasts = ForecastCache(forecaster, station, seed, getattr(station, f"{scenario}_daily_arrivals"),
                                   case.start_time + timedelta(days=1), rolling.forecast_horizon_minutes)
         config = budget.apply(base, risk=rolling.risk_weight if spec.risk_aware else 0.0)
@@ -194,13 +215,14 @@ def run_development(scenario, method, seed, profile, station, get_forecaster, *,
         scenario, seed, method, station, pd.DataFrame([asdict(row) for row in result.intervals], columns=INTERVAL_COLUMNS),
         pd.DataFrame([asdict(row) for row in result.allocations], columns=ALLOCATION_COLUMNS),
         pd.DataFrame([asdict(row) for row in vehicle_results(result)]), perf_counter() - start, metrics,
+        model_version=active_model,
     ))
     run.output_path = output_dir / uuid4().hex
     run.output_path.mkdir(parents=True)
     for name in ("intervals", "allocations", "vehicles"):
         getattr(run, name).to_csv(run.output_path / f"{name}.csv", index=False)
     (run.output_path / "run.json").write_text(json.dumps({
-        "scenario": scenario, "seed": seed, "algorithm": method,
+        "scenario": scenario, "seed": seed, "algorithm": method, "model_version": active_model,
         "budget": profile if controller is not None else None, "budget_settings": budget_details,
         "station": asdict(station), "wall_seconds": run.elapsed_seconds, "metrics": metrics,
     }, indent=2) + "\n", encoding="utf-8")

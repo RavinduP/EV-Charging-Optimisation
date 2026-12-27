@@ -7,10 +7,12 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from dashboard.components import charts
+from dashboard.components.model_evidence import show_calibration, show_models
 from dashboard.components.layout import demand_selector, evidence_cards
 from dashboard.services.demonstrations import (
-    UNCERTAINTY, forecast_demo, frozen_forecaster, model_metadata, uses_original_models,
+    UNCERTAINTY, forecast_demo, frozen_forecaster, model_metadata, uses_original_models, versioned_forecaster,
 )
+from dashboard.services.research import MODEL_LABELS as FORECAST_MODEL_LABELS
 from dashboard.services.results import ROOT
 from src.entities import StationConfig
 from src.forecast_scenarios import ForecastMode, UncertaintyConfig
@@ -111,6 +113,8 @@ def _forecast(experiment):
             demand = demand_selector(experiment, "forecast_demand")
             mode = st.selectbox("Forecast method", list(FORECAST_LABELS), index=3,
                                 format_func=FORECAST_LABELS.__getitem__, key="forecast_method")
+            provider = st.selectbox("Forecast model version", list(FORECAST_MODEL_LABELS), format_func=FORECAST_MODEL_LABELS.__getitem__,
+                                    key="forecast_provider")
         submitted = st.form_submit_button("Generate forecast", type="primary", icon=":material/insights:", key="forecast_generate")
     st.caption("The forecast uses public clock time and nominal demand. Its generated vehicles are synthetic. "
                "A1 needs recent observed counts. Forecasts here use A2 with the frozen energy and duration models, "
@@ -123,18 +127,20 @@ def _forecast(experiment):
             issue = datetime.combine(day, time)
             started = perf_counter()
             with st.status("Generating forecast scenarios", expanded=False) as status:
-                generator = frozen_forecaster(experiment.version, station)
+                generator = (frozen_forecaster(experiment.version, station) if provider == "original_phase9"
+                             else versioned_forecaster(station, provider))
                 intervals, vehicles = forecast_demo(generator, issue, experiment.demand[demand], mode)
-                st.session_state[state_key] = (issue, demand, mode, intervals, vehicles, perf_counter() - started)
+                st.session_state[state_key] = (issue, demand, mode, intervals, vehicles, perf_counter() - started, provider)
                 status.update(label="Forecast generated", state="complete")
         except (OSError, ValueError, RuntimeError) as error:
             st.error(str(error), title="Forecast could not finish")
     stored = st.session_state.get(state_key)
     if stored is None:
         return
-    issue, demand, mode, intervals, vehicles, duration = stored
+    issue, demand, mode, intervals, vehicles, duration, *model = stored
     st.subheader(f"{FORECAST_LABELS[mode]} · {demand} demand")
-    st.caption(f"Issued {issue:%d %b %Y at %H:%M} · {duration:.2f} s wall time")
+    st.caption(f"Issued {issue:%d %b %Y at %H:%M} · {FORECAST_MODEL_LABELS[model[0] if model else 'original_phase9']} · "
+               f"{duration:.2f} s wall time")
     evidence_cards([
         ("Expected arrivals", f"{(intervals['expected'] * intervals['weight']).sum():.2f}", "Scenario-weighted over the horizon"),
         ("Forecast cases", f"{intervals['case'].nunique():,}", "Forecasts from the selected issue time"),
@@ -161,12 +167,17 @@ def _forecast(experiment):
 def show(experiment):
     st.title("Machine learning")
     st.write("Inspect the frozen models and generate forecasts for a virtual station.")
-    view = st.radio("Machine learning view", ["Historical model evaluation", "Forecast demonstration"],
+    view = st.radio("Machine learning view", ["Historical model evaluation", "Forecast demonstration",
+                                             "Model development and comparison", "Uncertainty calibration"],
                     horizontal=True, key="ml_view")
     try:
         if view == "Historical model evaluation":
             _model(experiment)
-        else:
+        elif view == "Forecast demonstration":
             _forecast(experiment)
+        elif view == "Model development and comparison":
+            show_models()
+        else:
+            show_calibration()
     except (OSError, ValueError, KeyError, IndexError) as error:
         st.error(str(error), title="Model data unavailable")
