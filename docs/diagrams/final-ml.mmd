@@ -1,0 +1,11 @@
+flowchart TB
+    input["Demand grid and completed session labels"] --> split["Original chronological split<br/>Phase 11 rolling validation and refits"]
+    split --> a1["A1 · calendar plus past counts<br/>One-step recorded starts"]
+    split --> a2["A2 · future clock and calendar<br/>Recorded starts per 15 min"]
+    split --> bc["B and C · session context<br/>Delivered kWh and elapsed minutes"]
+    a1 --> history["Historical diagnostics and forecast errors"]
+    a2 --> files["Frozen original, refitted control and experimental models<br/>Metadata fixes feature order and units"]
+    bc --> files
+    files --> compare["Matched historical evaluation<br/>MAE, RMSE, R², signed bias"]
+    files --> infer["Operational A2, B and C inference<br/>Public clock, nominal demand and context"]
+    infer --> bank["Point predictions for residual scenarios"]

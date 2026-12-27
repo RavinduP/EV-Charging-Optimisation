@@ -1,0 +1,8 @@
+flowchart TB
+    input["Six real-valued genes, each in the range 0–1"] --> q["Queue weights · genes 1–3<br/>Waiting time · urgency · fast completion"]
+    input --> p["Power weights · genes 4–6<br/>Urgency · remaining-energy fraction · near completion"]
+    q --> qs["Normalise triplet; weighted eligibility scores"]
+    p --> ps["Normalise triplet; weighted charging priorities"]
+    qs --> admit["Rank waiting vehicles and assign free ports"]
+    ps --> allocate["Share site power across occupied ports<br/>Respect per-vehicle and per-port caps"]
+    admit --> allocate

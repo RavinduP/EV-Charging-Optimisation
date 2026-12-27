@@ -4,9 +4,9 @@ The prototype decides which waiting EVs to admit and how to share power at one v
 
 ## Holistic view
 
-![Historical data feeds separate forecast and realised-demand paths. A rolling controller receives a current snapshot and a forecast bank, then returns only the next admission and power decision.](diagrams/holistic_architecture.svg)
+![Historical data feeds separate forecast and realised-demand paths. A rolling controller receives a current snapshot and a forecast bank, then returns only the next admission and power decision.](diagrams/final-system.svg)
 
-[Editable Mermaid source](diagrams/holistic_architecture.mmd) · [PNG export](diagrams/holistic_architecture.png)
+[Editable final diagram](diagrams/final-system.mmd) · [Diagram index](diagrams/README.md) · [Earlier Phase 10C overview](diagrams/holistic_architecture.svg)
 
 The **forecast path** begins with frozen predictions and July residuals. It generates plausible future requests from the issue time and public nominal demand. A candidate chromosome is tested on copies of the same observed station state. The cases in its bank are synthetic possibilities.
 
@@ -15,6 +15,8 @@ The **realised path** draws training-session pairs with a separate case seed. Th
 At each 15-minute boundary the simulator first processes completions and departures, then reveals arrivals due at that time. The queue callback receives the detached, pre-admission snapshot. The controller checks for competition and, if needed, searches using the fixed forecast bank. It records the chosen first-step admissions and power. The later power callback checks that the admitted vehicles occupy the expected ports before returning that allocation. The simulator validates the decisions, delivers energy and advances the clock. The resulting state informs the next boundary.
 
 ## Modular view
+
+The final [module specifications](module_specifications.md) trace eight modules with separate diagrams. The earlier consolidated view below remains a reference for the original workflow.
 
 ![Eleven connected modules show inputs, operations and outputs from historical preprocessing, modelling and simulation through evaluation and the Streamlit demonstration.](diagrams/modular_architecture.svg)
 
@@ -46,4 +48,6 @@ At each 15-minute boundary the simulator first processes completions and departu
 
 The competition gate searches when eligible waiters compete for available ports or when usable grid-side power exceeds site capacity. Otherwise the rolling methods use first-come, first-served admissions and capped equal share. G0 searches with an observed-only case. Once the public arrival window has no future slots left, the forecast methods also use an observed-only case and still resolve existing deadlines.
 
-Forecast-bank fitness describes a search context. The final ranking uses the cost measured on the realised station traces. See the [algorithm explanation](algorithm_explanation.md) and [experimental methodology](experimental_methodology.md).
+The rolling provider selector binds the original, refitted or experimental A2/B/C predictions and their corresponding uncertainty pools. A1 is evaluated on observed-history forecasting and has no operational forecast-bank input. The realised request generator and simulator keep their original configuration for every provider. [Versioned provider](../src/ml_experiments/forecast_provider.py)
+
+Forecast-bank fitness describes a search context. Evaluation uses the cost measured on the realised station traces. See the [final algorithm methodology](algorithm_methodology.md) and [experimental methodology](experimental_methodology.md).

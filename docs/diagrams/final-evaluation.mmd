@@ -1,0 +1,10 @@
+flowchart TB
+    config["Separate frozen designs<br/>Phase 9, Phase 12B pilot, Phase 12C"] --> req["Generate and fingerprint one request set<br/>Per demand level and seed"]
+    req --> run["Run all policies on matched requests<br/>Independent controller and forecast context"]
+    run --> audit["Audit physics, request IDs and windows<br/>Verify completeness before final analysis"]
+    audit --> metrics["Saved run-level service and workload metrics"]
+    metrics --> pair["Within-suite policy differences by seed<br/>Bootstrap final-study pairs"]
+    metrics --> tail["Observed worst-decile costs"]
+    pair --> evidence["Saved tables, intervals and conclusions"]
+    tail --> evidence
+    evidence --> dashboard["Read-only comparison views and downloads"]

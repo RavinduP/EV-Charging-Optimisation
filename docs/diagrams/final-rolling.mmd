@@ -1,0 +1,13 @@
+﻿flowchart TB
+    boundary["At boundary, finish completed sessions<br/>Process deadlines and release ports"] --> arrive["Reveal requests due now"]
+    arrive --> state["Build detached pre-admission snapshot"]
+    state --> gate{"Queue or usable power contention?"}
+    gate -->|No| direct["FCFS admission and capped equal share"]
+    gate -->|Yes| bank["Get fixed synthetic forecast bank<br/>Observed-only case when required"]
+    bank --> search["Initialise, decode, evaluate and evolve<br/>Select best evaluated chromosome"]
+    search --> apply["Apply first-step admissions only<br/>Power callback confirms occupancy"]
+    direct --> apply
+    apply --> update["Validate allocations and deliver energy<br/>Record interval and advance clock"]
+    update -->|next boundary| boundary
+    update -->|observation end| output["Close final sessions and export realised traces"]
+
