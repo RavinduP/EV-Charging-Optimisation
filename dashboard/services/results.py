@@ -37,6 +37,8 @@ METRICS = {
     "total_unmet_energy_kwh": Metric("Unmet energy", "kWh", "Lower", 2),
     "total_simulation_seconds": Metric("Simulation wall time", "s", "Lower", 3),
     "energy_fulfilment_percentage": Metric("Energy fulfilment", "%", "Higher", 2),
+    "charging_point_utilization_percentage": Metric("Port utilisation", "%", "Higher", 2),
+    "peak_charging_power_kw": Metric("Peak allocated power", "kW", "Lower", 2),
     "left_without_admission": Metric("Left without admission", "vehicles", "Lower", 2),
 }
 
@@ -44,7 +46,7 @@ METHOD_NAMES = {
     "B1": "FCFS + equal share", "B2": "Earliest deadline + equal share", "B3": "Least slack + equal share",
     "B4": "FCFS + deadline power", "B5": "Earliest deadline + deadline power", "B6": "Least slack + deadline power",
     "G0": "GA observed only", "G1": "GA statistical point", "G2": "GA raw ML point", "G3": "GA calibrated point",
-    "G4": "GA uncertainty-neutral", "G5": "GA uncertainty-aware", "R5": "Rolling random search",
+    "G4": "GA risk-neutral", "G5": "GA risk-aware", "R5": "Rolling random search",
 }
 SCENARIOS = ("low", "normal", "high", "stress")
 PAIR_TEXT = ("question", "scenario", "method", "reference", "metric", "units")

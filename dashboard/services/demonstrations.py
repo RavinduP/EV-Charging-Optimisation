@@ -8,12 +8,15 @@ import pandas as pd
 import streamlit as st
 
 from dashboard.services.results import ROOT, DataError, _json
+from dashboard.services.research import MODEL_LABELS, file_signature
+from dashboard.services.station import validate_development_seed
 from scripts.run_ga_demo import demo_snapshot
 from src.baselines import BASELINES
 from src.fitness import evaluate_policies
-from src.forecast_scenarios import ForecastMode, UncertaintyConfig, load_forecast_generator, validate_forecast_seed
+from src.forecast_scenarios import ForecastMode, UncertaintyConfig, load_forecast_generator
 from src.ga_policies import GENE_NAMES, INITIAL_CHROMOSOME, decode_policies, validate_chromosome
 from src.genetic_algorithm import GAConfig, optimise, random_search
+from src.ml_experiments.forecast_provider import DEFAULT, REGISTRY_FILE, RESIDUAL_FILES, SHARED_FILES, load_forecast_provider
 from src.rollout import RolloutContext
 
 
@@ -55,6 +58,32 @@ def _cached_forecaster(station, signature):
         return load_forecast_generator(ROOT, UncertaintyConfig.from_json(UNCERTAINTY), station)
     except (EOFError, UnpicklingError) as error:
         raise DataError("Cannot load a frozen forecast pipeline. Restore the original model artifacts.") from error
+
+
+def versioned_forecaster(station, model_version):
+    """Bind an explicitly selected experimental provider and its saved uncertainty pool."""
+    if model_version not in MODEL_LABELS or model_version == DEFAULT:
+        raise DataError("Choose an experimental or refitted forecast provider for this loader.")
+    try:
+        registry = _json(ROOT / REGISTRY_FILE)["versions"][model_version]
+        paths = [ROOT / REGISTRY_FILE, ROOT / "models/experiments/selected_models.json",
+                 ROOT / registry["calibration_metadata"], *(ROOT / path for path in SHARED_FILES)]
+        paths.extend(ROOT / description[key] for description in registry["models"].values()
+                     for key in ("metadata_path", "binary_path"))
+        paths.extend(ROOT / registry["residual_directory"] / name for name in RESIDUAL_FILES)
+        paths.append(ROOT / "models/demand_calendar.json")
+        signature = file_signature(paths)
+        return _cached_versioned(station, model_version, signature)
+    except (DataError, OSError, KeyError, TypeError, ValueError, RuntimeError) as error:
+        raise DataError(f"{MODEL_LABELS[model_version]} is unavailable. Restore its Phase 11C models and Phase 12A calibration. {error}") from error
+
+
+@st.cache_resource(max_entries=4, show_spinner=False)
+def _cached_versioned(station, model_version, signature):
+    try:
+        return load_forecast_provider(ROOT, station=station, version=model_version)
+    except (EOFError, UnpicklingError) as error:
+        raise DataError("Cannot load the selected saved model pipeline.") from error
 
 
 def model_metadata(version, model):
@@ -120,7 +149,7 @@ def archived_ga(directory=GA_ARCHIVE):
 
 def quick_ga_demo(station, generator, seed, progress=None):
     """Use the same fixture, objective and search budget as the Phase 7 quick run."""
-    validate_forecast_seed(seed)
+    validate_development_seed(seed)
     quick = _json(GA_ARCHIVE / "quick/experiment_metadata.json")
     budget = quick["ga_config"]
     population = budget["population_size"]

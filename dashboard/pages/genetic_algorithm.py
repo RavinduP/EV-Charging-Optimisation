@@ -5,9 +5,11 @@ import streamlit as st
 
 from dashboard.components import charts
 from dashboard.components.layout import evidence_cards
-from dashboard.services.demonstrations import GA_ARCHIVE, archived_ga, frozen_forecaster, quick_ga_demo, uses_original_models
+from dashboard.services.demonstrations import (
+    GA_ARCHIVE, archived_ga, frozen_forecaster, quick_ga_demo, uses_original_models, validate_development_seed,
+)
+from dashboard.services.results import ROOT, _json
 from src.entities import StationConfig
-from src.forecast_scenarios import validate_forecast_seed
 from src.ga_policies import GENE_NAMES
 
 
@@ -106,13 +108,13 @@ def _quick(experiment):
     st.caption("Uses the Phase 7 quick preset and the same congested station fixture. Results stay in this session.")
     with st.form("ga_quick_form"):
         seed = st.number_input("Development seed", min_value=0, value=42, step=1, required=True, key="ga_demo_seed",
-                               help="Seeds 1000–1019 are reserved for final evaluation.")
+                               help="Seeds 1000–1019 and 2000–2019 are reserved for evaluation.")
         run = st.form_submit_button("Run quick GA demonstration", type="primary", icon=":material/play_arrow:", key="ga_demo_run")
     state_key = f"{experiment.version.key}_quick_ga"
     if run:
         progress = st.progress(0.05, text="Preparing the quick benchmark")
         try:
-            validate_forecast_seed(seed)
+            validate_development_seed(seed)
             station = StationConfig.from_json(experiment.version.station_config)
             generator = frozen_forecaster(experiment.version, station)
             st.session_state[state_key] = quick_ga_demo(
@@ -129,6 +131,19 @@ def _quick(experiment):
 def show(experiment):
     st.title("Genetic algorithm")
     st.write("Inspect how DEAP evolved queue and charging weights for an observable station state.")
+    with st.expander("Rolling G4 and G5 fitness"):
+        rolling = _json(ROOT / "config/rolling_config.json")
+        budget = rolling["budgets"]["rolling"]
+        objective = _json(ROOT / "config/ga_config.json")["objective"]
+        risk = rolling["risk_weight"]
+        st.write(f"The frozen rolling budget uses {budget['population_size']} candidates, {budget['generations']} generations "
+                 f"and {budget['scenario_count']} forecast scenarios while new arrivals are possible.")
+        st.write("**G4 risk-neutral.** Fitness is the mean service cost across the forecast scenarios.")
+        st.write(f"**G5 risk-aware.** Fitness combines {1-risk:.0%} mean cost and {risk:.0%} upper-tail cost. "
+                 f"The tail averages the worst {objective['tail_fraction']:.0%} of forecast cases, rounding up.")
+        st.caption("The controller searches at a contention boundary and applies only the first admission and allocation decision. "
+                   "Forecast fitness scores synthetic futures. Realised service cost scores the completed simulation. "
+                   "The simulator checks port availability, power limits, energy and deadlines.")
     if not uses_original_models(experiment.version):
         st.info("This demonstration is registered with the original Phase 7 models and calibration artifacts.")
         return

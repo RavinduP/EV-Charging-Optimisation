@@ -25,7 +25,7 @@ def main():
             raise DataError(f"No complete experiment version is available.{detail}")
         if len(available) > 1:
             with st.sidebar:
-                version = st.selectbox("Experiment version", available, format_func=lambda item: item.label)
+                version = st.selectbox("Base archive", available, format_func=lambda item: item.label)
         else:
             version = available[0]
         data = _cached_experiment(version, version.signature())
@@ -35,7 +35,8 @@ def main():
         st.caption("Restore the archived results and frozen artifacts listed in dashboard/assets/registry.json.")
         return
 
-    st.sidebar.caption(f"Experiment version · {version.label}")
+    st.sidebar.caption(f"Base archive · {version.label}")
+    st.sidebar.caption("Choose the evaluation suite on Experimental Results. Live forms choose their forecast provider separately.")
     results_page = st.Page(lambda: experimental_results.show(data), title="Experimental Results",
                            icon=":material/analytics:", url_path="experimental_results")
     pages = [

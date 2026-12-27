@@ -4,7 +4,9 @@ import streamlit as st
 
 from dashboard.components import charts
 from dashboard.components.layout import demand_selector, evidence_cards, method_steps, research_hero
-from dashboard.services.results import short_name
+from dashboard.components.research_evidence import independent_counts
+from dashboard.services.research import MODEL_LABELS, load_suite, primary_interpretation
+from dashboard.services.results import DataError, short_name
 
 
 COST = "realized_service_cost"
@@ -24,7 +26,17 @@ def show(experiment, results_page):
         ("Constraint violations", f"{violations:,}", f"{passed:,} of {len(experiment.audit):,} runs passed the audit"),
     ])
 
-    st.header("Performance by demand")
+    st.header("Independent ML–GA evaluation")
+    try:
+        independent = load_suite("phase12c")
+        independent_counts(independent)
+        primary = independent.primary
+        st.caption(f"Stress-demand G5-E minus G5-R · {primary['mean_difference']:+.6f} realised cost. "
+                   f"{primary_interpretation(primary)}")
+    except (DataError, OSError) as error:
+        st.warning(str(error), title="Independent evaluation unavailable")
+
+    st.header("Original Phase 9 performance by demand")
     controls, details = st.columns([1, 2])
     with controls:
         scenario = demand_selector(experiment, "overview_demand")
@@ -58,6 +70,11 @@ def show(experiment, results_page):
 
     st.header("How the system works")
     method_steps()
+    st.caption("Recorded sessions → calendar and session models → uncertainty scenarios → rolling GA → "
+               "queue admission and power allocation → realised service evaluation. The simulator supplies the next observed state. "
+               "Future actual arrivals come from a separate synthetic request generator.")
+    st.write("Forecast providers: " + ", ".join(MODEL_LABELS.values()) + ". The original provider is the operational default.")
+    st.caption("The counts above describe simulation evidence. Software verification is reported separately.")
     st.caption(f"Historical cohort · charger class {experiment.charger_type}, {cohort}. "
                "Observed charging sessions inform the simulator's arrival and charging assumptions.")
     with st.expander("Method IDs"):

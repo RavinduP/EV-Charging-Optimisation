@@ -273,14 +273,14 @@ cd /d C:\EV_Charging_Optimisation
 .venv\Scripts\python.exe -m streamlit run dashboard/app.py
 ```
 
-**Research Overview** describes the dataset, virtual station and matched evaluation. **Experimental Results** filters saved outcomes by demand, algorithm and metric, and shows seed-level traces, confidence intervals, paired differences, runtime and the constraint audit. **Research Findings** explains the observed trade-offs.
+**Research Overview** describes the dataset, virtual station and evaluated workload. **Experimental Results** lets you select the original Phase 9 study, the seed-42 Phase 12B pilot, or the independent Phase 12C study before filtering and downloading saved outcomes. The independent view shows the preregistered stress comparison, paired intervals and realised risk tails. **Research Findings** explains the observed trade-offs.
 
 - **Charging Station Simulation** replays the archived stress case at seed 1000 for all twelve evaluated methods. Port cards follow recorded interval allocations. Queue membership comes from recorded arrival, connection and departure times. Active remaining energy covers connected and waiting vehicles at the selected boundary. The final vehicle table covers the entire run.
-- **New Development Simulation** runs only when submitted. Choose a demand level, conventional or GA policy, development seed and quick or rolling GA budget. CSV traces and a settings file are saved to a new run directory beneath `outputs/results/dashboard_development/simulation/`. Conventional policies bypass GA search. Seeds 1000–1019 are reserved for final evaluation.
-- **Machine Learning** shows the four historical evaluations and their saved figures. An explicit forecast action uses frozen A2 calendar, energy and duration models and July calibration inputs. The statistical mode substitutes weekday and time-slot counts for predicted arrivals. A1 requires recent observations and is displayed as a historical model. Generated requests and duration proxies describe synthetic scenarios.
+- **New Development Simulation** runs only when submitted. Choose a demand level, policy, development seed and search budget. G4 and G5 can use the original, refitted control or experimental forecast provider. The original provider is the default. CSV traces and a settings file are saved beneath `outputs/results/dashboard_development/simulation/`. Seeds 1000–1019 and 2000–2019 are reserved for evaluation.
+- **Machine Learning** shows the original historical evaluations and figures, Phase 11B validation rankings, Phase 11C matched historical comparisons and Phase 12A uncertainty diagnostics. An explicit forecast action loads the selected frozen A2, energy and duration pipelines. The statistical mode substitutes weekday and time-slot counts for predicted arrivals. A1 requires recent observed arrivals and remains a historical diagnostic.
 - **Genetic Algorithm** shows the archived Phase 7 full and quick comparisons. An explicit quick action runs the original DEAP search and matched random comparator on the Phase 7 fixture. The new comparison stays in the dashboard session. Fitness measures the forecast bank for that decision.
 
-The dashboard reads the local Phase 9 archive in `outputs/results/final/`, Phase 5 historical test metrics, the preprocessing quality summary and the registered configuration files. Install the archive and frozen artifacts locally if they are absent. The interface reads their saved values directly. The existing scientific CLI tools remain the entry points for generating those artifacts.
+Restore the local Phase 9 archive, the Phase 11–12 results, and the frozen model and calibration artifacts to see every view. The dashboard reads the saved evidence directly. The [dashboard integration guide](reports/final_dashboard_integration.md) maps the source files and documents acceptance checks.
 
 | Dashboard module | Purpose |
 | --- | --- |
@@ -288,11 +288,13 @@ The dashboard reads the local Phase 9 archive in `outputs/results/final/`, Phase
 | `dashboard/pages/` | Composes all six dashboard pages, including the interactive demonstrations. |
 | `dashboard/components/` | Shares the Plotly charts, metric cards and demand controls across pages. |
 | `dashboard/services/results.py` | Checks file schemas, matched run keys and archived confidence intervals before rendering. |
+| `dashboard/services/research.py` | Validates and caches the Phase 12B and 12C study archives alongside the original archive. |
+| `dashboard/services/model_evidence.py` | Reads Phase 11 model comparisons and Phase 12A calibration evidence. |
 | `dashboard/services/station.py` | Reads and reconstructs saved station traces and exports isolated new development runs. |
 | `dashboard/services/demonstrations.py` | Loads frozen model artifacts, generates scenarios and adapts the archived or newly calculated GA results. |
 | `dashboard/assets/` | Holds presentation styles and the version registry. |
 
-The [registry](dashboard/assets/registry.json) associates `original_phase9` with the existing models, metrics and results directory. Register later versions under new keys with their own artifact paths and the same report schemas. The sidebar offers only versions whose required files are present.
+The [original dashboard registry](dashboard/assets/registry.json) supplies the archived station and Phase 9 results. The evaluation suite selector uses separate archives because the pilot and independent study have different seed populations and result schemas.
 
 The demonstrations use the existing station simulator, rolling controller, forecast generator and GA. Forecast generation and the GA demonstration use the registered original model and calibration paths. A later model version needs its own calibration and demonstration artifacts before it can run forecasts in this dashboard.
 

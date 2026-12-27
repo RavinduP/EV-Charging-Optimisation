@@ -4,7 +4,8 @@ import streamlit as st
 
 from dashboard.components import charts
 from dashboard.components.layout import evidence_cards
-from dashboard.services.results import METRICS, short_name
+from dashboard.services.research import load_suite, primary_interpretation
+from dashboard.services.results import METRICS, DataError, short_name
 
 
 COST = "realized_service_cost"
@@ -128,18 +129,61 @@ def _compute(experiment):
                  "Unique evaluation budgets were matched against a shadow GA at each random-search decision context.")
 
 
+def _independent():
+    st.header("Independent versioned ML–GA evaluation")
+    try:
+        suite = load_suite("phase12c")
+    except (DataError, OSError) as error:
+        st.warning(str(error), title="Independent evidence unavailable")
+        return
+    primary = suite.primary
+    st.info(f"G5-E versus G5-R under stress · {primary['mean_difference']:+.6f} cost, "
+            f"95% paired interval [{primary['ci_low']:+.6f}, {primary['ci_high']:+.6f}]. "
+            f"{primary_interpretation(primary)}")
+    cost = suite.paired[suite.paired.metric.eq(COST)]
+    for scenario in suite.demand:
+        b1 = cost[cost.scenario.eq(scenario) & cost.method.eq("G5-E") & cost.reference.eq("B1")].iloc[0]
+        original = cost[cost.scenario.eq(scenario) & cost.method.eq("G5-E") & cost.reference.eq("G5-O")].iloc[0]
+        metrics = suite.runs.loc[suite.runs.scenario.eq(scenario)].groupby("method").mean(numeric_only=True)
+        trial, control = metrics.loc["G5-E"], metrics.loc["B1"]
+        st.write(f"**{scenario.title()} demand.** G5-E minus FCFS (B1) in mean realised cost was "
+                 f"{b1.mean_difference:+.5f} (95% interval [{b1.ci_low:+.5f}, {b1.ci_high:+.5f}]). "
+                 f"G5-E minus original G5-O was {original.mean_difference:+.5f}. "
+                 f"Relative to B1, G5-E changed P95 wait by "
+                 f"{trial.p95_wait_all_minutes - control.p95_wait_all_minutes:+.2f} min, "
+                 f"satisfaction by {trial.fully_satisfied_percentage - control.fully_satisfied_percentage:+.2f} pp and "
+                 f"unmet energy by {trial.total_unmet_energy_kwh - control.total_unmet_energy_kwh:+.2f} kWh. "
+                 f"Mean wall time was {trial.total_simulation_seconds:.2f} s versus {control.total_simulation_seconds:.3f} s.")
+    risk = suite.risk.pivot(index="scenario", columns="method", values="worst_tail_mean_cost")
+    comparisons = [risk[f"G5-{version}"] - risk[f"G4-{version}"] for version in "ORE"]
+    higher = sum(int(delta.gt(1e-9).sum()) for delta in comparisons)
+    lower = sum(int(delta.lt(-1e-9).sum()) for delta in comparisons)
+    st.write(f"G5's realised worst-two mean cost was higher than G4 in {higher} of six comparisons and lower in "
+             f"{lower}. Each tail estimate uses only two completed runs. "
+             f"The physical audit recorded {suite.audit.constraint_violations.sum():,} violations across "
+             f"{len(suite.audit):,} runs.")
+    st.caption("The selected ML versions made small development-validation gains and mixed historical gains. "
+               "Secondary comparisons are exploratory, with no multiplicity adjustment. "
+               f"The study has {len(suite.seeds)} independent synthetic seed pairs per demand level.")
+
+
 def show(experiment):
     st.title("Research findings")
     st.write("What the held-out simulations show about service, forecasting and computational effort.")
-    _primary(experiment)
-    _forecasting(experiment)
-    _compute(experiment)
+    original, independent = st.tabs(["Original Phase 9 findings", "Independent ML–GA findings"])
+    with original:
+        _primary(experiment)
+        _forecasting(experiment)
+        _compute(experiment)
+    with independent:
+        _independent()
     st.header("Scope and limitations")
     st.markdown(
-        "- The historical dataset records charging sessions. Waiting queues and departure deadlines are synthetic.\n"
+        "- The historical dataset pools charging sessions. Requested energy and departure deadlines are constructed "
+        "from recorded delivered energy and elapsed duration, and the simulator generates waiting queues.\n"
         "- Results describe one virtual station with fixed limits and a calibrated request generator. "
         "The evaluation provides evidence for that simulation setting.\n"
-        "- Each demand level has a finite set of held-out days. Forecast residuals come from July, and "
+        "- Historical prediction errors remain substantial. Forecast residuals come from July, and "
         "the rolling stochastic tail can be driven by a single forecast case.\n"
         "- Customer satisfaction, long waits, energy shortfall and computation can favour different methods."
     )

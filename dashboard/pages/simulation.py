@@ -7,8 +7,11 @@ import streamlit as st
 from dashboard.components import charts
 from dashboard.components.layout import demand_selector, evidence_cards, method_label
 from dashboard.services.demonstrations import frozen_forecaster
+from dashboard.services.research import MODEL_LABELS
 from dashboard.services.results import ROOT
-from dashboard.services.station import TRACE_NAMES, archive_keys, frame_at, read_archive, run_development, saved_run
+from dashboard.services.station import (
+    ORIGINAL_PROVIDER, TRACE_NAMES, VERSIONED_METHODS, archive_keys, frame_at, read_archive, run_development, saved_run,
+)
 from src.entities import StationConfig
 from src.integration_experiments import DEFAULT_METHODS
 
@@ -127,15 +130,24 @@ def _saved(experiment, station):
 def _development(experiment, station):
     st.caption("Quick uses the smallest rolling search budget. Rolling is slower under high or stress demand. "
                "Conventional policies use their existing rules without a search budget.")
+    left, right = st.columns(2)
+    with left:
+        method = st.selectbox("Scheduling algorithm", DEFAULT_METHODS, format_func=method_label, key="development_method")
+    provider = ORIGINAL_PROVIDER
+    if method in VERSIONED_METHODS:
+        with right:
+            provider = st.selectbox("Forecast model version", list(MODEL_LABELS), format_func=MODEL_LABELS.__getitem__,
+                                    key="development_provider")
+    st.caption(f"{station.charging_points} ports · {station.max_charging_point_power_kw:g} kW per port · "
+               f"{station.station_power_capacity_kw:g} kW site limit · {station.interval_minutes} min decisions.")
     with st.form("new_station_run"):
         first, second = st.columns(2)
         with first:
             scenario = demand_selector(experiment, "development_demand", default="low")
-            method = st.selectbox("Scheduling algorithm", DEFAULT_METHODS, format_func=method_label, key="development_method")
+            budget = st.selectbox("GA search budget", ["quick", "rolling"], format_func=str.title, key="development_budget")
         with second:
             seed = st.number_input("Development seed", min_value=0, value=42, step=1, required=True, key="development_seed",
-                                   help="Seeds 1000–1019 are reserved for final evaluation.")
-            budget = st.selectbox("GA search budget", ["quick", "rolling"], format_func=str.title, key="development_budget")
+                                   help="Seeds 1000–1019 and 2000–2019 are reserved for evaluation.")
         submitted = st.form_submit_button("Run simulation", type="primary", icon=":material/play_arrow:", key="development_run")
     result_key = f"{experiment.version.key}_development_result"
     if submitted:
@@ -143,6 +155,7 @@ def _development(experiment, station):
         try:
             result = run_development(scenario, method, seed, budget, station,
                                      lambda: frozen_forecaster(experiment.version, station),
+                                     model_version=provider,
                                      progress=lambda value, label: progress.progress(value, text=label))
             st.session_state[result_key] = result
         except (OSError, ValueError, RuntimeError) as error:
@@ -153,6 +166,8 @@ def _development(experiment, station):
     if result is not None:
         st.success(f"{result.scenario.title()} demand · seed {result.seed} · {method_label(result.method)} · "
                    f"{result.elapsed_seconds:.2f} s wall time")
+        st.caption(f"Provider used: {MODEL_LABELS[result.model_version]}." if result.model_version else
+                   "The saved development run used no ML forecast provider.")
         searches = result.metrics.get("optimizations_triggered")
         if searches is not None:
             st.caption(f"{searches} searches · {result.metrics['scenario_rollouts']:,} forecast rollouts")

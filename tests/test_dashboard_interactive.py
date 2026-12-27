@@ -28,6 +28,21 @@ HAS_ARCHIVE = not VERSION.missing_files()
 
 @unittest.skipUnless(HAS_TRACES, "Phase 9 representative traces are required.")
 class SavedReplayTest(unittest.TestCase):
+    def test_replay_rejects_invalid_power_and_missing_trace_schema(self):
+        key = ("stress", 1000, "G5_GA_UNCERTAINTY_AWARE")
+        intervals, allocations, vehicles = read_archive(VERSION.results_dir)
+        index = allocations.index[allocations["method"].eq(key[2])][0]
+        for invalid in (-0.1, 51.0):
+            with self.subTest(power=invalid), self.assertRaisesRegex(DataError, "charging limit"):
+                changed = allocations.copy()
+                changed.loc[index, "allocated_power_kw"] = invalid
+                saved_run((intervals, changed, vehicles), STATION, key)
+        with TemporaryDirectory() as directory:
+            for file, table in zip(TRACE_NAMES, (intervals, allocations, vehicles.drop(columns=["vehicle_id"])), strict=True):
+                table.to_csv(Path(directory) / file, index=False)
+            with self.assertRaisesRegex(DataError, "vehicle_outcomes.csv is missing columns: vehicle_id"):
+                read_archive(Path(directory))
+
     def test_reconstructed_port_states_and_timeline_match_archived_records(self):
         run = saved_run(read_archive(VERSION.results_dir), STATION, ("stress", 1000, "G5_GA_UNCERTAINTY_AWARE"))
         step = int(run.intervals.index[run.intervals["waiting_vehicle_count"].gt(0)][0])

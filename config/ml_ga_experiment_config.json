@@ -1,0 +1,13 @@
+{
+  "development_seed": 42,
+  "demand_levels": {"high": 40, "stress": 60},
+  "budget": "rolling",
+  "policies": ["B1", "G4-O", "G5-O", "G4-R", "G5-R", "G4-E", "G5-E"],
+  "next_phase": {
+    "first_reserved_seed": 2000,
+    "last_reserved_seed": 2019,
+    "primary": {"scenario": "stress", "method": "G5-E", "reference": "G5-R", "metric": "realized_service_cost"},
+    "secondary": {"method": "G5-E", "reference": "G5-O"},
+    "bootstrap": {"unit": "scenario seed", "confidence": 0.95, "resamples": 10000, "seed": 4607}
+  }
+}
