@@ -1,6 +1,7 @@
 """Exercise versioned research evidence and explicit development policy selection."""
 
 import atexit
+from io import StringIO
 from hashlib import sha256
 from importlib.util import find_spec
 from pathlib import Path
@@ -68,6 +69,7 @@ class ResearchSuiteTests(TestCase):
                 research.load_suite("phase12c", root)
             for filename in research.FILES["phase12c"]:
                 copyfile(DATA / "phase12c" / filename, archive / filename)
+            self.assertEqual(len(research.load_suite("phase12c", root).runs), 280)
             bad = archive / "final_run_metrics.csv"
             run = pd.read_csv(bad)
             run.drop(columns=["realized_service_cost"]).to_csv(bad, index=False)
@@ -123,6 +125,20 @@ class ResearchAppTests(TestCase):
         self.assertEqual(primary["data"][0]["x"], [dataset.primary["mean_difference"]])
         self.assertTrue(any(shape["x0"] == shape["x1"] == 0 for shape in primary["layout"]["shapes"]))
         self.assertEqual(len(view.get("download_button")), 2)
+
+    def test_downloads_follow_demand_and_policy_filters(self):
+        with patch("dashboard.pages.experimental_results.st.download_button") as download:
+            view = page("experimental_results")
+            view.selectbox(key="result_suite").select("phase12c").run()
+            download.reset_mock()
+            view.selectbox(key="phase12c_demand").select("high")
+            view.multiselect(key="phase12c_methods").set_value(["G5-E"]).run()
+            self.assertFalse(view.exception)
+            summary, runs = (pd.read_csv(StringIO(call.args[1])) for call in download.call_args_list)
+            for table in (summary, runs):
+                self.assertEqual(set(table["scenario"]), {"high"})
+                self.assertEqual(set(table["method"]), {"G5-E"})
+            self.assertEqual(set(runs["seed"]), set(range(2000, 2020)))
 
     def test_absent_independent_suite_does_not_display_an_original_result_in_its_place(self):
         with patch("dashboard.pages.experimental_results.load_suite", side_effect=DataError("Restore final_run_metrics.csv.")):
@@ -208,6 +224,11 @@ class ProviderWiringTests(TestCase):
                         default.assert_not_called()
 
     def test_reserved_independent_seeds_and_missing_model_inputs(self):
+        original = Mock()
+        with self.assertRaisesRegex(ValueError, "available for G4 and G5"):
+            station.run_development("stress", "B1_FCFS_EQUAL", 42, "quick", STATION, original,
+                                    model_version="experimental_ml")
+        original.assert_not_called()
         for seed in (2000, 2019):
             with self.assertRaisesRegex(ValueError, "2000–2019"):
                 demonstrations.validate_development_seed(seed)

@@ -170,10 +170,13 @@ def _independent():
 def show(experiment):
     st.title("Research findings")
     st.write("What the held-out simulations show about service, forecasting and computational effort.")
-    _primary(experiment)
-    _forecasting(experiment)
-    _compute(experiment)
-    _independent()
+    original, independent = st.tabs(["Original Phase 9 findings", "Independent ML–GA findings"])
+    with original:
+        _primary(experiment)
+        _forecasting(experiment)
+        _compute(experiment)
+    with independent:
+        _independent()
     st.header("Scope and limitations")
     st.markdown(
         "- The historical dataset pools charging sessions. Requested energy and departure deadlines are constructed "

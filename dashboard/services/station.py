@@ -83,6 +83,16 @@ def _prepare(run):
         raise DataError("A charger allocation refers to an unknown port or interval.")
     if not run.allocations["vehicle_id"].isin(run.vehicles["vehicle_id"]).all():
         raise DataError("A charger allocation refers to a vehicle absent from the trace.")
+    vehicle_caps = pd.to_numeric(
+        allocations["vehicle_id"].map(run.vehicles.set_index("vehicle_id")["max_charging_power_kw"]), errors="coerce")
+    power = pd.to_numeric(allocations["allocated_power_kw"], errors="coerce")
+    energy = pd.to_numeric(allocations["delivered_energy_kwh"], errors="coerce")
+    if (not np.isfinite(power).all() or not np.isfinite(energy).all() or not np.isfinite(vehicle_caps).all()
+            or power.lt(0).any() or energy.lt(0).any()
+            or power.gt(np.minimum(vehicle_caps, run.station.max_charging_point_power_kw) + TOLERANCE).any()
+            or pd.to_numeric(intervals["allocated_power_kw"], errors="coerce").gt(
+                run.station.station_power_capacity_kw + TOLERANCE).any()):
+        raise DataError("The station trace contains invalid power or energy or exceeds a charging limit.")
     groups = run.allocations.groupby("interval_start").agg(
         occupied=("vehicle_id", "size"), power=("allocated_power_kw", "sum"), energy=("delivered_energy_kwh", "sum"))
     indexed = intervals.set_index("interval_start")
@@ -99,9 +109,27 @@ def _prepare(run):
 def read_archive(results_dir):
     """Read the original trace shapes once with preserved scientific annotations."""
     try:
-        return tuple(pd.read_csv(results_dir / name) for name in TRACE_NAMES)
+        tables = tuple(pd.read_csv(results_dir / name) for name in TRACE_NAMES)
     except (OSError, ValueError) as error:
         raise DataError(f"Cannot read saved station traces: {error}") from error
+    identity = ("scenario", "seed", "method", "request_sha256")
+    columns = (INTERVAL_COLUMNS, ALLOCATION_COLUMNS, (
+        "vehicle_id", "charger_id", "arrival_time", "connection_time", "departure_time", "departure_deadline",
+        "completion_time", "requested_energy_kwh", "delivered_energy_kwh", "unmet_energy_kwh",
+        "waiting_time_minutes", "final_status", "max_charging_power_kw"))
+    numeric = (INTERVAL_COLUMNS[2:], ALLOCATION_COLUMNS[3:],
+               ("requested_energy_kwh", "delivered_energy_kwh", "unmet_energy_kwh",
+                "waiting_time_minutes", "max_charging_power_kw"))
+    for filename, frame, required, measures in zip(TRACE_NAMES, tables, columns, numeric, strict=True):
+        missing = set((*identity, *required)) - set(frame)
+        if missing:
+            raise DataError(f"{filename} is missing columns: {', '.join(sorted(missing))}.")
+        for name in ("seed", *measures):
+            values = pd.to_numeric(frame[name], errors="coerce")
+            if not np.isfinite(values).all():
+                raise DataError(f"{filename} has invalid numbers in {name}.")
+            frame[name] = values
+    return tables
 
 
 def saved_run(tables, station, key):

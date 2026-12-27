@@ -6,6 +6,7 @@ import streamlit as st
 from dashboard.components import charts
 from dashboard.services import model_evidence as evidence
 from dashboard.services.research import MODEL_LABELS
+from dashboard.services.results import DataError
 
 
 ERROR_LABELS = {"mae": "MAE", "rmse": "RMSE", "r2": "R²", "bias": "Signed bias"}
@@ -129,6 +130,10 @@ def show_calibration():
                "The nominal level is a calibration target. Coverage can vary under other conditions.")
     coverage = saved["coverage"].loc[lambda x: x.target.eq(field) & x.scope.eq(mode) & x.lead_minutes.eq("scope_all")].copy()
     bias = saved["bias"].loc[lambda x: x.target.eq(field) & x.scope.eq(mode) & x.lead_minutes.eq("scope_all")].copy()
+    if set(coverage.version) != set(MODEL_LABELS) or set(zip(bias.version, bias["mode"])) != {
+        (version, kind) for version in MODEL_LABELS for kind in ("raw", "calibrated")
+    }:
+        raise DataError("Restore the complete Phase 12A coverage and bias rows for this target and diagnostic.")
     coverage["Model"] = coverage.version.map(MODEL_LABELS)
     bias["Model"] = bias.version.map(MODEL_LABELS)
     unit = coverage.unit.iloc[0]
