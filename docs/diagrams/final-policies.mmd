@@ -1,0 +1,9 @@
+flowchart TB
+    input["Six weights and observed vehicles<br/>Wait, deadline, energy, rate caps and free ports"] --> normal["Normalise queue and power triplets separately"]
+    normal --> queue["Score eligible waiters<br/>Wait, urgency, fast completion"]
+    queue --> admit["Rank by descending score<br/>Tie by arrival, then vehicle ID"]
+    admit --> connected["Admit only to free ports<br/>Keep existing connections"]
+    connected --> power["Score connected vehicles<br/>Urgency, remaining fraction, near completion"]
+    normal --> power
+    power --> cap["Proportional share with cap redistribution<br/>Vehicle, port, remaining energy and site limits"]
+    cap --> decision["Ordered admitted IDs and mapped kW<br/>Validated by station simulator"]

@@ -2,7 +2,13 @@
 
 ## Research question and unit of comparison
 
-The study asks how forecasting and simulation-based policy search change charging service as demand rises. The primary Phase 9 endpoint is the realised composite cost of G5 versus B1 on stress-demand days. One paired unit is one held-out seed at one demand level. Each method faces the identical synthetic request set and observation window for that seed and level. Interval observations and forecast-bank cases are components of a run. [Frozen protocol](../reports/final_evaluation_protocol.md)
+The study asks how forecasting and simulation-based policy search change charging service as demand rises. One paired unit is one held-out seed at one demand level. Each method faces the identical synthetic request set and observation window for that seed and level. Interval observations and forecast-bank cases are components of a run. Comparisons are made within an evaluation suite.
+
+![Frozen designs lead to matched requests, per-run audits and separate analyses of paired differences and realised tails.](diagrams/final-evaluation.svg)
+
+## Phase 9 original evaluation
+
+The primary Phase 9 endpoint is the realised composite cost of G5 versus B1 on stress-demand days. [Frozen protocol](../reports/final_evaluation_protocol.md)
 
 ## Protocol
 
@@ -43,3 +49,17 @@ The predictive results and realised control outcomes answer different questions.
 ## Reproduction and artifact boundaries
 
 Use the existing frozen archive for the dashboard and the demonstration. The [README's Phase 9 commands](../README.md#reproduce-phase-9-final-evaluation) document validation, checkpoint resume and analysis. The final runner verifies saved input and configuration SHA-256 hashes, plus its 960-run case inventory. The separate development dashboard uses its own output directory. See the [demonstration guide](demonstration_guide.md) for the Phase 10C verification and known limits.
+
+## Phase 12B development pilot
+
+The pilot checked the versioned loader and matching using seven policies in high and stress demand, for 14 runs at seed 42. The seven methods were B1 plus G4/G5 under original (O), refitted control (R) and experimental (E) forecasts. It kept the original station and rolling budget. It verified matching request hashes, the production-default replay and forecast-bank identities where applicable. The pilot recorded 276 searches, 47,904 rollouts and zero physical violations. Its single seed supports descriptive checks rather than a confidence interval. [Pilot report](../reports/ml_ga_integration_report.md) · [Pilot results](../outputs/results/ml_experiments/phase12b/)
+
+## Phase 12C independent evaluation
+
+The complete study used 20 reserved seeds (2000–2019) at each of high and stress demand with the same seven method definitions as the pilot. This gives 40 matched request groups and 280 runs. Within a group, the generator creates one request schedule and one observation window. Every policy runs independently on that schedule. Forecast sampling and evolution use separately derived random streams. Banks are matched within the same version at equivalent G4/G5 forecast contexts. Audit failures and duplicate or missing keys block complete analysis. [Independent config](../config/ml_ga_final_evaluation_config.json) · [Sealed protocol](../outputs/results/ml_experiments/phase12c/experiment_protocol.json)
+
+The preregistered primary comparison is **G5-E minus G5-R under stress demand**, on realised weighted cost. Both model packages use the through-June refit period. G5-E averaged **0.353960** and G5-R averaged **0.354165**. The 20 within-seed differences had mean **−0.000205**, with 12 wins, 2 ties and 6 losses for the candidate. The 95% percentile interval from 10,000 paired bootstrap resamples (seed 4607) was **[−0.008535, +0.008561]**. Its inclusion of zero leaves the direction of the average effect uncertain, and the study set no equivalence margin. The original Phase 9 contrast and the Phase 12C primary contrast answer different questions.
+
+Under stress, G5-E versus B1 had mean P95 wait 157.125 versus 148.050 minutes, fully satisfied shares of 78.00% versus 71.83%, and mean unmet energy 83.30 versus 94.09 kWh. The realised worst-decile mean averages the two highest-cost runs for each demand and policy. G5 had a higher realised worst-tail mean than G4 in each of the six version-and-demand comparisons. These tail estimates and additional policy comparisons are exploratory. The study recorded **5,968 searches**, **115,221 unique candidate evaluations**, **984,126 rollouts** and **zero physical violations**. Timings are affected by policy workload, forecast cache reuse and parallel scheduling. [Independent report](../reports/improved_ml_ga_evaluation.md) · [Primary comparison data](../outputs/results/ml_experiments/phase12c/primary_comparison.json)
+
+Both studies use one calibrated virtual station and synthetic realised requests. Recorded energy and elapsed duration are proxies for requested energy and departure windows. Historical prediction error, July calibration and realised service provide different evidence. The independent seeds vary simulated cases under the same assumptions and do not provide external station validation. All secondary intervals are exploratory with no multiplicity adjustment.

@@ -1,0 +1,9 @@
+flowchart TB
+    inputs["Observed snapshot, fixed bank<br/>Seed and GA preset"] --> init["Balanced chromosome and seeded uniform candidates"]
+    init --> eval["Decode six weights and run forecast cases<br/>Cache fitness by chromosome tuple"]
+    eval --> done{"Generation budget reached?"}
+    done -->|No| select["Copy elites and select parents by tournament"]
+    select --> vary["Arithmetic crossover and Gaussian mutation<br/>Clip genes to 0–1 after each applied operator"]
+    vary --> eval
+    done -->|Yes| best["Best evaluated chromosome<br/>DEAP Hall of Fame"]
+    best --> action["Decode current admissions and charging kW"]
