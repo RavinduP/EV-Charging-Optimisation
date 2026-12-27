@@ -1,0 +1,92 @@
+{
+  "model_a": {
+    "dataset": "demand_forecasting.csv",
+    "input_features": [
+      "hour",
+      "minute",
+      "day_of_week",
+      "month",
+      "is_weekend",
+      "hour_sin",
+      "hour_cos",
+      "day_of_week_sin",
+      "day_of_week_cos",
+      "count_lag_1",
+      "count_lag_4",
+      "count_lag_96",
+      "count_lag_672",
+      "count_rolling_mean_4",
+      "count_rolling_mean_96"
+    ],
+    "categorical_features": [],
+    "target": "session_start_count",
+    "target_unit": "recorded session starts per interval",
+    "metadata_columns": [
+      "timestamp",
+      "split",
+      "has_sufficient_history"
+    ],
+    "prediction_time": "At the beginning of the target interval, assuming starts are observable immediately."
+  },
+  "model_b": {
+    "dataset": "energy_prediction.csv",
+    "input_features": [
+      "hour",
+      "minute",
+      "day_of_week",
+      "month",
+      "is_weekend",
+      "hour_sin",
+      "hour_cos",
+      "day_of_week_sin",
+      "day_of_week_cos",
+      "Location",
+      "ChargerType",
+      "ChargerCompany"
+    ],
+    "categorical_features": [
+      "Location",
+      "ChargerType",
+      "ChargerCompany"
+    ],
+    "target": "delivered_energy_kwh",
+    "target_unit": "kWh",
+    "metadata_columns": [
+      "source_row_id",
+      "session_start",
+      "split"
+    ],
+    "prediction_time": "At recorded session start, when the selected charger metadata is already known."
+  },
+  "model_c": {
+    "dataset": "duration_prediction.csv",
+    "input_features": [
+      "hour",
+      "minute",
+      "day_of_week",
+      "month",
+      "is_weekend",
+      "hour_sin",
+      "hour_cos",
+      "day_of_week_sin",
+      "day_of_week_cos",
+      "Location",
+      "ChargerType",
+      "ChargerCompany"
+    ],
+    "categorical_features": [
+      "Location",
+      "ChargerType",
+      "ChargerCompany"
+    ],
+    "target": "elapsed_duration_minutes",
+    "target_unit": "minutes",
+    "metadata_columns": [
+      "source_row_id",
+      "session_start",
+      "split",
+      "duration_agrees_within_tolerance"
+    ],
+    "prediction_time": "At recorded session start, when the selected charger metadata is already known."
+  }
+}

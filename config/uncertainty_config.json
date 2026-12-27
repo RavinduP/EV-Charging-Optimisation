@@ -1,0 +1,21 @@
+{
+  "forecast_horizon_minutes": 120,
+  "interval_minutes": 15,
+  "scenario_count": 20,
+  "random_seed": 42,
+  "demand_forecasting_method": "frozen_calendar_a2",
+  "demand_scaling_method": "nominal_over_training_daily_mean",
+  "nominal_demand_level": "normal",
+  "energy_residual_sampling": "paired_time_of_day",
+  "duration_residual_sampling": "paired_time_of_day",
+  "demand_block_sampling": "matching_calendar_day",
+  "minimum_matching_days": 3,
+  "minimum_energy_kwh": 0.01,
+  "minimum_duration_minutes": 1.0,
+  "minimum_residual_subgroup_size": 30,
+  "nominal_interval_coverage": 0.9,
+  "station_venue": "public area",
+  "station_charger_type": 0,
+  "diagnostic_cutoff": "2022-07-22 00:00:00",
+  "demonstration_issue_times": ["2025-01-06 07:00:00", "2025-01-06 17:00:00"]
+}

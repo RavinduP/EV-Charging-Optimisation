@@ -1,0 +1,9 @@
+{
+  "forecast_horizon_minutes": 120,
+  "risk_weight": 0.25,
+  "budgets": {
+    "quick": {"population_size": 4, "generations": 1, "scenario_count": 3, "elite_count": 1, "tournament_size": 3},
+    "rolling": {"population_size": 8, "generations": 3, "scenario_count": 10, "elite_count": 2, "tournament_size": 3},
+    "full": {"population_size": 24, "generations": 12, "scenario_count": 20, "elite_count": 2, "tournament_size": 3}
+  }
+}

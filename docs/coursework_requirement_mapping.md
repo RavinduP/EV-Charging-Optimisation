@@ -1,0 +1,19 @@
+# CM4607 Part A coursework mapping
+
+This mapping follows the five numbered Part A tasks in the local **CM4607 Assessment Briefs 2026–2027**, under “What is expected of me in this assessment?”. The task summaries below are paraphrased. The brief identifies LO2, development of an adaptive intelligent system, and LO4, execution of selected computational intelligence algorithms.
+
+| Part A task | How the prototype addresses it | Evidence to show |
+| --- | --- | --- |
+| **1. Identify a suitably scaled industry application** | Public EV charging with constrained ports and grid power creates coupled admission and power decisions. The prototype uses one historically informed station, runs four demand levels and states which inputs are synthetic. | [Industry setting and assumptions](dataset_and_assumptions.md), [station settings](../config/station_config.json), [Research Overview and replay](demonstration_guide.md) |
+| **2. Justify evolutionary optimisation** | The simulator combines discrete admission, capped continuous allocations, deadline events and uncertainty. The cost depends on interactions over time. The GA evaluates a bounded policy under forecast cases. Conventional rules, mathematical programming formulations and other search methods remain meaningful alternatives. | [Justification and trade-offs](algorithm_explanation.md#why-use-simulation-based-evolutionary-optimisation), [baseline evidence](../reports/baseline_evaluation.md), [final paired comparisons](experimental_methodology.md#frozen-findings) |
+| **3. Draw the holistic solution and modularise it** | The holistic diagram separates forecasts from hidden realised arrivals and shows rolling feedback. The modular design shows each component's input, algorithm, output and source interface. | [Holistic architecture](diagrams/holistic_architecture.svg), [modular architecture](diagrams/modular_architecture.svg), [interface map](system_architecture.md#modular-view) |
+| **4. Define chromosome, fitness and constraints** | Six bounded real-valued policy weights control admission and power. Forecast fitness combines mean cost and a worst-tail term. The simulator enforces physical and temporal constraints on every rollout and realised interval. | [Chromosome and objective](algorithm_explanation.md#six-real-valued-genes), [GA flow](diagrams/ga_flow.svg), [policy decoder](../src/ga_policies.py), [audit implementation](../src/metrics.py) |
+| **5. Implement with a suitable API framework and demonstrate findings** | DEAP supplies evolutionary tools and statistical recording, scikit-learn supplies fitted predictors, and the simulation exposes queue and power callbacks. Streamlit provides an interactive demonstration. Matched final results and automated tests provide reproducible evidence. | [DEAP search](../src/genetic_algorithm.py), [prediction API](../src/ml_prediction.py), [dashboard entry point](../dashboard/app.py), [demonstration steps](demonstration_guide.md), [final report](../reports/final_evaluation_report.md) |
+
+## Viva evidence
+
+- **LO2.** Trace one boundary from revealed arrivals through observable state, competition detection, and first-step action. Use the replay to show how one decision changes later arrivals' experience.
+- **LO4.** Explain the six genes, forecast-bank cost and DEAP operators. Run the small GA demonstration and identify the difference between candidate fitness and realised station cost.
+- Make the claim about evidence at the right scale. The held-out primary interval includes zero, while the component outcomes show different service trade-offs. The comparison supports discussion of the simulated station and its assumptions.
+
+This is a working evidence checklist for the eventual report and viva. The extra ML experiments and final submission packaging are separate work.

@@ -1,0 +1,65 @@
+---
+title: EV charging optimisation · Module inputs, algorithms and outputs
+config:
+  theme: base
+  themeVariables:
+    fontFamily: "Arial"
+    fontSize: 15px
+    lineColor: "#526879"
+    primaryTextColor: "#17324a"
+    titleColor: "#17324a"
+    edgeLabelBackground: "#ffffff"
+  flowchart:
+    htmlLabels: false
+    curve: linear
+    nodeSpacing: 25
+    rankSpacing: 31
+    wrappingWidth: 330
+    padding: 12
+---
+flowchart TB
+    P["01 · Prepare historical data<br/>src.preprocessing<br/>In · Session CSV, cohort config<br/>Algorithm · Clean, partition and build features<br/>Out · Task tables, training calibration pairs"]
+
+    subgraph F["Predict and generate alternatives"]
+        direction TB
+        M["02 · Fit and freeze historical models<br/>src.ml_data / ml_training / ml_prediction<br/>In · Chronological features and eligible labels<br/>Algorithm · Fit through May, select on June<br/>Out · A1 and A2 forests, B and C boosters"]
+        C["03 · Calibrate July errors<br/>src.ml_training / uncertainty<br/>In · Frozen predictions and July labels<br/>Algorithm · Compute observed minus predicted<br/>Out · Demand blocks, paired session errors"]
+        U["04 · Generate forecast scenarios<br/>src.forecast_scenarios / rolling_optimizer<br/>In · Clock, nominal demand, models, residuals<br/>Algorithm · Scale counts and construct requests<br/>Out · Fixed bank of synthetic future requests"]
+        M --> C --> U
+    end
+
+    subgraph A["Generate and execute the realised day"]
+        direction TB
+        R["05 · Generate actual requests<br/>src.scenario_generator<br/>In · Training tuples, station, separate case seed<br/>Algorithm · Sample rows and derive deadlines<br/>Out · Realised schedule and observation horizon"]
+        S["06 · Execute a realised interval<br/>src.simulation<br/>In · Private schedule, station, policy callbacks<br/>Algorithm · Advance events and enforce limits<br/>Out · Observable snapshot and realised traces"]
+        R -->|Hidden schedule| S
+    end
+
+    subgraph D["Plan and apply a boundary decision"]
+        direction TB
+        T["07 · Assess competition<br/>src.rolling_controller / baselines<br/>In · Detached snapshot, clock, public demand<br/>Algorithm · Test queue and power competition<br/>Out · Search context or direct feasible action"]
+        G["08 · Search and score candidate policies<br/>src.genetic_algorithm / rollout / fitness<br/>In · Snapshot, fixed bank and GA budget<br/>Algorithm · DEAP and risk-scored cloned rollouts<br/>Out · Best genes, convergence, bank fitness"]
+        Q["09 · Decode and commit first step<br/>src.ga_policies / rolling_controller<br/>In · Six weights and visible requests<br/>Algorithm · Rank waiters and share capped power<br/>Out · Validated admissions and per-vehicle kW"]
+        T -->|Competition| G --> Q
+    end
+
+    P --> M
+    P -->|Training-only pairs| R
+    U -->|Synthetic cases only| G
+    S -->|Due arrivals and observed state| T
+    T -->|Direct policies or fallback| S
+    Q -->|One interval, then observe again| S
+    S -->|Matched realised traces| E["10 · Evaluate matched cases<br/>src.metrics / final_evaluation / statistical_analysis<br/>In · Realised runs, protocol and case hashes<br/>Algorithm · Audit and bootstrap paired effects<br/>Out · Final tables, traces and manifest"]
+    E -->|Read-only archive| W["11 · Demonstrate the prototype<br/>dashboard.services / dashboard.pages<br/>In · Archives, models, development inputs<br/>Algorithm · Validate, replay or call science APIs<br/>Out · Six pages and separate development runs"]
+
+    classDef base fill:#edf3f9,stroke:#55718a,color:#17324a,stroke-width:1.4px
+    classDef forecast fill:#e7f5f3,stroke:#18847f,color:#155653,stroke-width:1.4px
+    classDef realised fill:#fff4e3,stroke:#ad6b23,color:#764719,stroke-width:1.4px
+    classDef planning fill:#edf0ff,stroke:#6659a0,color:#41356c,stroke-width:1.4px
+    class P,E,W base
+    class M,C,U forecast
+    class R,S realised
+    class T,G,Q planning
+    style F fill:#f4fbfa,stroke:#7ab4ae
+    style A fill:#fffaf2,stroke:#cfaa7d
+    style D fill:#f8f8ff,stroke:#a49ac8

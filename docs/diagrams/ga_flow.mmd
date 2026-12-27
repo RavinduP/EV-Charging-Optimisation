@@ -1,0 +1,49 @@
+---
+title: DEAP genetic algorithm · Rolling decision context
+config:
+  theme: base
+  themeVariables:
+    fontFamily: "Arial"
+    fontSize: 15px
+    lineColor: "#526879"
+    primaryTextColor: "#17324a"
+    titleColor: "#17324a"
+    edgeLabelBackground: "#ffffff"
+  flowchart:
+    htmlLabels: false
+    curve: linear
+    nodeSpacing: 26
+    rankSpacing: 36
+    wrappingWidth: 275
+    padding: 12
+---
+flowchart TB
+    I(["Start search<br/>Detached snapshot, fixed forecast bank and GA parameters"])
+    P["Initialise population<br/>Balanced chromosome plus seeded random six-gene candidates"]
+    F["Scenario-based fitness<br/>Run forecast cases and audit constraints<br/>Score mean and tail cost, cache exact genes"]
+    T["Record convergence<br/>Track population minimum and mean<br/>Update best-so-far Hall of Fame"]
+    B{"Generation budget exhausted?"}
+    E["Elitism<br/>Clone the best candidates"]
+    S["Tournament selection<br/>Choose parents by minimum fitness"]
+    C["Arithmetic crossover<br/>Mix each gene with a random coefficient if crossover fires"]
+    R1["Repair crossover offspring<br/>Clip modified genes to [0, 1]"]
+    M["Gaussian mutation<br/>Perturb selected genes if mutation fires"]
+    R2["Bounded repair after mutation<br/>Clip modified genes to [0, 1]"]
+    N["Form next population<br/>Carry elites forward and insert offspring"]
+    H["Best chromosome<br/>Return the best evaluated candidate"]
+    D(["First-step decisions<br/>Decode queue admissions and feasible kW for this interval"])
+
+    I --> P --> F --> T --> B
+    B -->|No| E --> N
+    B -->|No| S --> C --> R1 --> M --> R2 --> N
+    N -->|Next generation, same bank| F
+    B -->|Yes| H --> D
+
+    classDef input fill:#edf3f9,stroke:#59738c,color:#17324a,stroke-width:1.5px
+    classDef evaluate fill:#e7f5f3,stroke:#18847f,color:#155653,stroke-width:1.5px
+    classDef evolve fill:#edf0ff,stroke:#6659a0,color:#41356c,stroke-width:1.5px
+    classDef decision fill:#fff4e3,stroke:#ad6b23,color:#764719,stroke-width:1.5px
+    class I,P input
+    class F,T evaluate
+    class E,S,C,R1,M,R2,N evolve
+    class B,H,D decision

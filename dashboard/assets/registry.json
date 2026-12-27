@@ -1,0 +1,13 @@
+{
+  "original_phase9": {
+    "label": "Original Phase 9",
+    "results_dir": "outputs/results/final",
+    "models_dir": "models",
+    "model_ids": ["demand_lag", "demand_calendar", "energy", "duration"],
+    "historical_metrics": "outputs/results/ml/test_metrics.csv",
+    "quality_summary": "reports/data_quality_summary.csv",
+    "dataset_config": "config/data_config.json",
+    "station_config": "config/station_config.json",
+    "random_comparisons": "outputs/results/final/random_comparator/paired_comparisons.csv"
+  }
+}

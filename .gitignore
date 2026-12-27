@@ -32,6 +32,28 @@ temp/
 
 # Generated local ML pipelines
 /models/*.joblib
+/models/experiments/
+*.pkl
+*.pickle
+
+# Generated experimental outputs
+/outputs/
+
+# Distribution and build files
+dist/
+build/
+*.zip
+
+# Local IDE settings
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Operating system files
+Thumbs.db
+.DS_Store
 
 # Credentials and API keys
 .env

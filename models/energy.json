@@ -1,0 +1,92 @@
+{
+  "task": "energy",
+  "model_id": "gb_absolute",
+  "model_family": "gradient_boosting",
+  "selected": true,
+  "is_statistical_reference": false,
+  "target": "delivered_energy_kwh",
+  "target_unit": "kWh",
+  "input_features": [
+    "hour",
+    "minute",
+    "day_of_week",
+    "month",
+    "is_weekend",
+    "hour_sin",
+    "hour_cos",
+    "day_of_week_sin",
+    "day_of_week_cos",
+    "Location",
+    "ChargerType",
+    "ChargerCompany"
+  ],
+  "categorical_features": [
+    "Location",
+    "ChargerType",
+    "ChargerCompany"
+  ],
+  "hyperparameters": {
+    "alpha": 0.9,
+    "ccp_alpha": 0.0,
+    "criterion": "deprecated",
+    "init": null,
+    "learning_rate": 0.04,
+    "loss": "absolute_error",
+    "max_depth": 3,
+    "max_features": null,
+    "max_leaf_nodes": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 12,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "n_estimators": 120,
+    "n_iter_no_change": null,
+    "random_state": 42,
+    "subsample": 1.0,
+    "tol": 0.0001,
+    "validation_fraction": 0.1,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "random_seed": 42,
+  "selection_metric": "mae",
+  "high_target_threshold": 43.57,
+  "windows": {
+    "train_start": "2021-10-01",
+    "selection_start": "2022-06-01",
+    "calibration_start": "2022-07-01",
+    "test_start": "2022-08-01",
+    "test_stop": "2022-09-30",
+    "test_label_cutoff": "2022-10-01"
+  },
+  "partition_counts": [
+    {
+      "partition": "train",
+      "eligible_rows": 6029
+    },
+    {
+      "partition": "selection",
+      "eligible_rows": 848
+    },
+    {
+      "partition": "calibration",
+      "eligible_rows": 989
+    },
+    {
+      "partition": "test",
+      "eligible_rows": 1964
+    }
+  ],
+  "dataset": "data/processed/energy_prediction.csv",
+  "dataset_sha256": "589704cf32cccd69d235e9d8f735fa8518cd13ed733b07cac7e172be6bd2f74e",
+  "dataset_scope": "Pooled South Korean public area and public parking lot cohort, charger speed class 0.",
+  "prediction_assumption": "Delivered energy conditional on recorded-start calendar and known charger or venue metadata.",
+  "limitations": "Venue and charger metadata must be known at issue time for session models. The original file does not identify physical sites, actual vehicle arrivals, requests or deadlines.",
+  "software_versions": {
+    "python": "3.12.6",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit_learn": "1.10.0",
+    "joblib": "1.6.0"
+  }
+}

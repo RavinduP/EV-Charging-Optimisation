@@ -1,0 +1,30 @@
+{
+  "seed": 42,
+  "interval_minutes": 15,
+  "future_horizon_minutes": 120,
+  "minimum_group_rows": 20,
+  "high_target_quantile": 0.9,
+  "historical_windows_intervals": [2, 4, 8, 96],
+  "ewm_span_intervals": 8,
+  "validation_month_edges": ["2022-03-01", "2022-04-01", "2022-05-01", "2022-06-01", "2022-07-01"],
+  "primary_metric": {
+    "demand_lag": "rmse",
+    "demand_calendar": "rmse",
+    "energy": "mae",
+    "duration": "mae"
+  },
+  "secondary_tie_breaker": {
+    "demand_lag": "mae",
+    "demand_calendar": "mae",
+    "energy": "rmse",
+    "duration": "rmse"
+  },
+  "future_training_budget": {
+    "max_candidate_configurations_per_task": 12,
+    "max_optional_external_configurations_per_task": 2,
+    "max_search_folds_per_configuration": 4,
+    "max_candidate_fit_attempts": 192,
+    "max_estimator_workers": 1,
+    "max_wall_minutes": 60
+  }
+}

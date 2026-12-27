@@ -1,0 +1,10 @@
+flowchart TB
+    raw["Raw transaction CSV<br/>Start/end fields, energy, site categories"] --> clean["Inspect schema, parse wall-clock timestamps<br/>Flag invalid energy and durations"]
+    clean --> cohort["Select public slow-charging cohort<br/>Apply observable-label cutoffs"]
+    cohort --> demand["Count starts in a complete 15-minute grid<br/>Keep zero bins and shift historical features"]
+    cohort --> session["Session features<br/>Start calendar, location, charger class, operator"]
+    cohort --> train["Training-only completed session pairs<br/>Energy and elapsed duration"]
+    demand --> export["Export chronological feature tables<br/>Prediction tasks and label audits"]
+    session --> export
+    train --> actual["Training-based realised request generator"]
+    export --> models["Original and experimental ML pipelines"]

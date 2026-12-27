@@ -1,0 +1,20 @@
+flowchart TB
+    data["Recorded EV sessions"] --> prep["Validate, clean and engineer features"]
+    prep --> split["Chronological partitions<br/>Train, validate, calibrate, evaluate"]
+    split --> diag["A1 · observed-history diagnostic"]
+    split --> models["A2 · arrivals / B · energy / C · duration<br/>Original, refitted control, experimental"]
+    models --> residual["July residuals and paired session errors"]
+    models --> forecast["Synthetic future forecast bank"]
+    residual --> forecast
+    prep --> actual["Training-only request generator<br/>Separate realised seed"]
+    actual --> scheduler["Actual event scheduler<br/>Keeps future requests private"]
+    scheduler -->|reveal on arrival| obs["Observed station state"]
+    obs --> ga["Contention gate and rolling GA"]
+    forecast --> ga
+    ga <-->|weights and scores| rollout["Isolated candidate rollouts<br/>Copy state and use fixed forecast bank"]
+    ga -->|current decision only| action["Queue admission and charging kW"]
+    action --> sim["Realised station simulator<br/>Validate, deliver energy, advance 15 min"]
+    sim -->|next boundary| scheduler
+    sim --> audit["Realised metrics and constraint audit"]
+    audit --> results["Saved research evidence and dashboard"]
+    diag -. historical scores .-> results

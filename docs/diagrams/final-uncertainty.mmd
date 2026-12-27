@@ -1,0 +1,10 @@
+flowchart TB
+    july["July observed outcomes and frozen predictions"] --> error["Residual = observed − predicted"]
+    error --> early["Early July pools → late July coverage and width"]
+    error --> full["Full eligible July pools<br/>Demand blocks and paired energy–duration errors"]
+    input["Issue time, model version, nominal demand<br/>Up to 120 min before admission closes"] --> points["A2, B and C point predictions"]
+    full --> sampled["Sample analogue days and joint session errors"]
+    points --> sampled
+    sampled --> req["Adjust, floor and scale predictions<br/>Round counts and build feasible deadlines"]
+    req --> bank["Fixed, equal-weight bank for the issue<br/>Ten cases in the rolling stochastic preset"]
+    bank --> ga["Isolated forecast rollouts"]

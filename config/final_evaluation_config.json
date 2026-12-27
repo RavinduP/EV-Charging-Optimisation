@@ -1,0 +1,42 @@
+{
+  "protocol_version": 1,
+  "seeds": [1000, 1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009, 1010, 1011, 1012, 1013, 1014, 1015, 1016, 1017, 1018, 1019],
+  "demand_levels": {"low": 15, "normal": 25, "high": 40, "stress": 60},
+  "methods": [
+    "B1_FCFS_EQUAL", "B2_EDF_EQUAL", "B3_LSTF_EQUAL", "B4_FCFS_DEADLINE",
+    "B5_EDF_DEADLINE", "B6_LSTF_DEADLINE", "G0_GA_NO_FORECAST", "G1_GA_STATISTICAL",
+    "G2_GA_RAW_POINT", "G3_GA_CALIBRATED_POINT", "G4_GA_UNCERTAINTY_NEUTRAL", "G5_GA_UNCERTAINTY_AWARE"
+  ],
+  "station_config": "config/station_config.json",
+  "ga_config": "config/ga_config.json",
+  "uncertainty_config": "config/uncertainty_config.json",
+  "rolling_config": "config/rolling_config.json",
+  "search_budget": {"population_size": 8, "generations": 3, "scenario_count": 10, "elite_count": 2, "tournament_size": 3},
+  "forecast_horizon_minutes": 120,
+  "risk_weight": 0.25,
+  "forecast_case_seed_offset": 100000,
+  "representative_cases": [["stress", 1000]],
+  "batches": {"1": [1000, 1004], "2": [1005, 1009], "3": [1010, 1014], "4": [1015, 1019]},
+  "primary_comparison": {"question": "RQ7", "scenario": "stress", "method": "G5", "reference": "B1", "metric": "realized_service_cost"},
+  "comparisons": {
+    "RQ1": [["G0", "B1"], ["G0", "B2"], ["G0", "B5"]],
+    "RQ2": [["G2", "G0"]],
+    "RQ3": [["G2", "G1"]],
+    "RQ4": [["G3", "G2"]],
+    "RQ5": [["G4", "G3"]],
+    "RQ6": [["G5", "G4"]],
+    "RQ7": [["G5", "B1"], ["G5", "B2"], ["G5", "B3"], ["G5", "B4"], ["G5", "B5"], ["G5", "B6"]]
+  },
+  "bootstrap": {"resamples": 10000, "seed": 4607, "confidence": 0.95, "tie_tolerance": 1e-9},
+  "random_comparator": {"method": "R5_ROLLING_RANDOM", "scenario": "stress", "reference": "G5_GA_UNCERTAINTY_AWARE"},
+  "frozen_inputs": [
+    "data/raw/ev_charging_transactions.csv",
+    "data/processed/simulation_calibration_train.csv", "data/processed/demand_forecasting.csv",
+    "data/processed/cleaned_sessions.csv",
+    "outputs/results/ml/calibration_demand_lag.csv", "outputs/results/ml/calibration_demand_calendar.csv",
+    "outputs/results/ml/calibration_energy.csv", "outputs/results/ml/calibration_duration.csv",
+    "outputs/results/ml/calibration_session_pairs.csv",
+    "models/demand_lag.joblib", "models/demand_lag.json", "models/demand_calendar.joblib", "models/demand_calendar.json",
+    "models/energy.joblib", "models/energy.json", "models/duration.joblib", "models/duration.json"
+  ]
+}

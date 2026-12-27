@@ -1,0 +1,152 @@
+<style>
+.stAppViewBlockContainer {
+    max-width: 1420px;
+    padding-top: 1.7rem;
+    padding-bottom: 3rem;
+}
+[data-testid="stSidebar"] {
+    border-right: 1px solid #d6e4ee;
+}
+.sidebar-identity {
+    padding: .95rem 0 .65rem;
+    border-bottom: 1px solid #cee0ea;
+    margin-bottom: .25rem;
+}
+.sidebar-identity strong {
+    color: #14374c;
+    font-size: 1.12rem;
+    letter-spacing: -.02em;
+}
+.sidebar-identity small {
+    color: #47647a;
+    display: block;
+    margin-top: .16rem;
+}
+.research-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(245px, 2fr);
+    align-items: end;
+    gap: 2rem;
+    padding: clamp(1.25rem, 3vw, 2.2rem);
+    background: linear-gradient(110deg, #112e48 0%, #154659 72%, #155b60 100%);
+    color: #fff;
+    border-radius: 19px;
+}
+.research-hero h1 {
+    color: #fff;
+    font-size: clamp(2rem, 4vw, 3.65rem);
+    line-height: 1.06;
+    letter-spacing: -.045em;
+    padding: 0;
+    margin: .25rem 0 .7rem;
+}
+.research-hero p {
+    color: #d8edf2;
+    max-width: 52ch;
+    margin: 0;
+    font-size: clamp(.96rem, 1.4vw, 1.12rem);
+}
+.research-hero .overline {
+    color: #a8e5dd;
+}
+.overline {
+    display: block;
+    font-size: .73rem;
+    font-weight: 750;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    color: #126e73;
+}
+.station-specs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding-top: .9rem;
+    gap: .75rem;
+    border-top: 1px solid #88aebb80;
+    margin: 0;
+}
+.station-specs dt {
+    color: #c0dbe7;
+    line-height: 1.25;
+    font-size: .76rem;
+}
+.station-specs > div {
+    display: grid;
+    align-content: start;
+}
+.station-specs dd {
+    color: #fff;
+    font-size: clamp(1rem, 2vw, 1.6rem);
+    font-weight: 700;
+    letter-spacing: -.04em;
+    margin: 0;
+    grid-row: 1;
+}
+.st-key-overview_plot_card, .st-key-overview_pair_card {
+    background: #fff;
+    border-radius: 12px;
+}
+.kpi-grid, .method-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+    gap: .85rem;
+}
+.method-grid {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+.evidence-card {
+    background: #fff;
+    border: 1px solid #dce7ef;
+    border-top: 3px solid #379b9e;
+    border-radius: 12px;
+    padding: .95rem 1rem 1.05rem;
+    min-width: 0;
+}
+.evidence-card .card-label {
+    display: block;
+    color: #415f76;
+    font-size: .83rem;
+    font-weight: 650;
+}
+.evidence-card .card-value {
+    display: block;
+    color: #122f45;
+    font-size: clamp(1.35rem, 2vw, 1.95rem);
+    font-weight: 760;
+    letter-spacing: -.035em;
+    line-height: 1.25;
+    margin: .27rem 0 .2rem;
+    overflow-wrap: anywhere;
+}
+.evidence-card .card-note {
+    color: #506b80;
+    font-size: .81rem;
+    line-height: 1.4;
+}
+.method-grid article {
+    padding: .95rem 1rem;
+    background: #eaf4f6;
+    border-radius: 10px;
+}
+.method-grid h3 {
+    color: #155962;
+    padding: 0;
+    margin: 0 0 .35rem;
+    font-size: 1rem;
+    letter-spacing: 0;
+}
+.method-grid p {
+    margin: 0;
+    color: #284f63;
+    font-size: .88rem;
+    line-height: 1.53;
+}
+@media (max-width: 850px) {
+    .research-hero { grid-template-columns: 1fr; gap: 1.1rem; }
+}
+@media (max-width: 580px) {
+    .stAppViewBlockContainer { padding-top: 1.2rem; }
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+    .evidence-card { padding: .65rem; }
+}
+</style>

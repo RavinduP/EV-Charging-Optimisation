@@ -1,0 +1,25 @@
+{
+  "raw_dataset": "data/raw/ev_charging_transactions.csv",
+  "cohort": {
+    "locations": ["public area", "public parking lot"],
+    "charger_type": 0
+  },
+  "split_boundaries": {
+    "train_start": "2021-10-01",
+    "validation_start": "2022-06-01",
+    "test_start": "2022-08-01",
+    "test_stop": "2022-09-30"
+  },
+  "test_label_cutoff_exclusive": "2022-10-01",
+  "forecast": {
+    "interval_minutes": 15,
+    "lags": [1, 4, 96, 672],
+    "rolling_windows": [4, 96]
+  },
+  "quality_thresholds": {
+    "duration_agreement_minutes": 1,
+    "long_session_minutes": 449.0916666666667,
+    "low_energy_kwh": 0.1,
+    "high_energy_kwh": 46.705
+  }
+}

@@ -1,0 +1,109 @@
+stage,scope,metric,count
+cleaning,full,original_records,72856
+cleaning,full,original_blank_cells,0
+cleaning,full,original_charger_ids,2119
+cleaning,full,exact_duplicate_copies_removed,13
+cleaning,full,cleaned_records,72843
+cohort,full,outside_configured_cohort,62952
+cohort,selected,matching_raw_records,9894
+cohort,selected,exact_duplicate_copies_removed,3
+cohort,selected,cleaned_records,9891
+cohort,selected,charger_ids,215
+cohort,selected,observed_start_dates,366
+forecast,selected,excluded_invalid_start,0
+forecast,selected,excluded_start_outside_window,47
+forecast,selected,included_starts,9844
+forecast,selected,included_starts_with_invalid_or_nonpositive_interval,1
+flag,full,invalid_start_timestamp,0
+flag,full,invalid_end_timestamp,0
+flag,full,negative_elapsed_duration,17
+flag,full,zero_elapsed_duration,30
+flag,full,nonpositive_elapsed_duration,47
+flag,full,invalid_reported_duration,0
+flag,full,nonpositive_reported_duration,735
+flag,full,duration_disagreement,4263
+flag,full,duration_agrees_within_tolerance,68012
+flag,full,long_elapsed_session,4201
+flag,full,elapsed_over_24h,21
+flag,full,invalid_delivered_energy,0
+flag,full,low_delivered_energy,1089
+flag,full,high_delivered_energy,3441
+venue_speed,full,accommodation | 0,187
+venue_speed,full,apartment | 0,13477
+venue_speed,full,apartment | 1,559
+venue_speed,full,bus garage | 1,29
+venue_speed,full,camping | 0,1621
+venue_speed,full,camping | 1,9
+venue_speed,full,company | 0,7005
+venue_speed,full,company | 1,552
+venue_speed,full,golf | 0,1003
+venue_speed,full,golf | 1,26
+venue_speed,full,hotel | 0,8287
+venue_speed,full,hotel | 1,311
+venue_speed,full,market | 0,1594
+venue_speed,full,market | 1,1411
+venue_speed,full,public area | 0,9534
+venue_speed,full,public area | 1,4542
+venue_speed,full,public institution | 0,3908
+venue_speed,full,public institution | 1,3115
+venue_speed,full,public parking lot | 0,357
+venue_speed,full,public parking lot | 1,3037
+venue_speed,full,resort | 0,8709
+venue_speed,full,resort | 1,145
+venue_speed,full,restaurant | 0,1767
+venue_speed,full,restaurant | 1,455
+venue_speed,full,sightseeing | 0,447
+venue_speed,full,sightseeing | 1,756
+flag,selected,invalid_start_timestamp,0
+flag,selected,invalid_end_timestamp,0
+flag,selected,negative_elapsed_duration,0
+flag,selected,zero_elapsed_duration,1
+flag,selected,nonpositive_elapsed_duration,1
+flag,selected,invalid_reported_duration,0
+flag,selected,nonpositive_reported_duration,39
+flag,selected,duration_disagreement,689
+flag,selected,duration_agrees_within_tolerance,9165
+flag,selected,long_elapsed_session,713
+flag,selected,elapsed_over_24h,0
+flag,selected,invalid_delivered_energy,0
+flag,selected,low_delivered_energy,113
+flag,selected,high_delivered_energy,684
+venue_speed,selected,public area | 0,9534
+venue_speed,selected,public parking lot | 0,357
+forecast,train,interval_rows,23328
+forecast,train,no_recorded_starts,18238
+forecast,train,complete_history,22656
+forecast,train,insufficient_history,672
+sessions,train,starts_in_partition,6034
+sessions,train,excluded_invalid_end_timestamp,0
+sessions,train,excluded_nonpositive_elapsed,1
+sessions,train,excluded_end_at_or_after_cutoff,4
+sessions,train,excluded_invalid_energy_only,0
+sessions,train,energy_rows,6029
+sessions,train,duration_rows,6029
+sessions,train,duration_rows_agreeing_with_reported,5531
+forecast,validation,interval_rows,5856
+forecast,validation,no_recorded_starts,4350
+forecast,validation,complete_history,5856
+forecast,validation,insufficient_history,0
+sessions,validation,starts_in_partition,1846
+sessions,validation,excluded_invalid_end_timestamp,0
+sessions,validation,excluded_nonpositive_elapsed,0
+sessions,validation,excluded_end_at_or_after_cutoff,4
+sessions,validation,excluded_invalid_energy_only,0
+sessions,validation,energy_rows,1842
+sessions,validation,duration_rows,1842
+sessions,validation,duration_rows_agreeing_with_reported,1670
+forecast,test,interval_rows,5760
+forecast,test,no_recorded_starts,4200
+forecast,test,complete_history,5760
+forecast,test,insufficient_history,0
+sessions,test,starts_in_partition,1964
+sessions,test,excluded_invalid_end_timestamp,0
+sessions,test,excluded_nonpositive_elapsed,0
+sessions,test,excluded_end_at_or_after_cutoff,0
+sessions,test,excluded_invalid_energy_only,0
+sessions,test,energy_rows,1964
+sessions,test,duration_rows,1964
+sessions,test,duration_rows_agreeing_with_reported,1910
+calibration,train,paired_records,6029

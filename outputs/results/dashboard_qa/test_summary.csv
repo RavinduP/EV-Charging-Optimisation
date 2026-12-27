@@ -1,0 +1,12 @@
+category,check,passed,failed,skipped,elapsed_seconds,status,evidence
+automated,Dashboard-specific unittest suite,17,0,0,14.037,pass,"Both dashboard test files, including the four new regression tests."
+automated,Complete unittest suite,140,0,0,18.136,pass,Includes the 17 dashboard-specific tests.
+dependencies,Installed dependency consistency,1,0,0,,pass,Python 3.12.6; pip check reported no broken requirements.
+live,Streamlit page navigation and workflows,6,0,0,,pass,"All six pages exercised through the running server; dashboard forms, replay, filters and saved charts."
+live,Development runs and physical audit,2,0,0,,pass,Low B1 seed 42 and stress G5 seed 42. Independent exported-trace audit found zero violations.
+live,Forecast generation modes,4,0,0,,pass,"Raw, calibrated, statistical and stochastic forecast forms submitted and verified."
+live,Quick DEAP demonstration,1,0,0,,pass,"Seed 42; 22 unique evaluations, fitness 0.562118 and tail cost 0.761526."
+browser,Chrome desktop and mobile page renders,12,0,0,,pass,Six routes at each size. No page overflow or app exceptions. Direct-route Streamlit fallback probes logged recoverable 404s.
+browser,"Chrome sidebar, replay buttons and Results tabs",1,0,0,,pass,"Clicked all six pages, Next and Previous and four Results tabs in a desktop Chrome session; zero JavaScript or HTTP errors for in-app routes."
+data,Archive and dashboard metric reconciliation,22,0,0,,pass,Metric groups listed in metric_verification.csv; counts here are check groups.
+integrity,Frozen protocol and aggregate fingerprint,1,0,0,,pass,"Protocol validated; 2,248 file fingerprints matched before and after."

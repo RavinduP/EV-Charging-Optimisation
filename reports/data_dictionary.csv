@@ -1,0 +1,14 @@
+column_name,dtype,description,units_or_format,missing_count,missing_percent,distinct_nonmissing_values,proposed_usage
+UserID,int64,De-identified account code. Zero is a shared code for non-subscribers of the operator.,code,0,0.0,2337,Aggregate coverage checks. Omit raw account codes from model features.
+ChargerID,int64,De-identified charger identifier. Site and connector topology are unavailable.,code,0,0.0,2119,Group charger histories and check coverage. Unit identifier proxy only.
+ChargerCompany,int64,Operator grouping. 0 is other operator and 1 is the collecting operator.,category code,0,0.0,2,Static charger metadata if known at decision time.
+Location,str,Category of the location where the charger is installed.,category,0,0.0,14,"Compare venue types. This is a category, not a physical site identifier."
+ChargerType,int64,Speed class. 0 is slow and 1 is fast.,category code,0,0.0,2,Static charger metadata. Does not specify a kW rating.
+StartDay,str,"Date component of the recorded session start, labelled connection start by the source.",YYYY-MM-DD,0,0.0,366,Combine with StartTime for start counts and calendar features.
+StartTime,str,Clock-time component of the recorded session start. No offset is stored.,H:MM:SS or HH:MM:SS,0,0.0,43245,"Combine with StartDay, retaining seconds."
+EndDay,str,"Date component of the recorded session end, labelled connection end by the source.",YYYY-MM-DD,0,0.0,365,Combine with EndTime to derive an elapsed-session target.
+EndTime,str,Clock-time component of the recorded session end. No offset is stored.,H:MM:SS or HH:MM:SS,0,0.0,46710,"Combine with EndDay, retaining seconds. Only observed after the start."
+StartDatetime,str,Minute-precision representation of the session start in this CSV.,YYYY-MM-DD H:MM or HH:MM,0,0.0,65628,Cross-check the seconds-resolution start reconstructed from the split fields.
+EndDatetime,str,Minute-precision representation of the session end in this CSV.,YYYY-MM-DD H:MM or HH:MM,0,0.0,66745,Cross-check the seconds-resolution end reconstructed from the split fields.
+Duration,int64,Source-reported connection duration. Some values disagree with the recorded timestamps.,min,0,0.0,979,Audit against timestamp elapsed time. Possible target after label validation.
+Demand,float64,Total energy delivered during the recorded session.,kWh,0,0.0,6046,"Delivered-energy target, available as an outcome after the session."
