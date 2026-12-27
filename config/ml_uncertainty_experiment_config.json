@@ -1,0 +1,12 @@
+{
+  "model_versions": ["original_phase9", "refitted_control", "experimental_ml"],
+  "default_version": "original_phase9",
+  "uncertainty_config": "config/uncertainty_config.json",
+  "station_config": "config/station_config.json",
+  "forecast_issue_date": "2025-01-06",
+  "midnight_issue_time": "23:30",
+  "midnight_demand_level": "stress",
+  "forecast_seed": 42,
+  "horizon_minutes": 120,
+  "stochastic_scenarios": 20
+}
