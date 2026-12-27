@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "seeds": [2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019],
+  "demand_levels": {"high": 40, "stress": 60},
+  "methods": ["B1", "G4-O", "G5-O", "G4-R", "G5-R", "G4-E", "G5-E"],
+  "default_model_version": "original_phase9",
+  "primary": {"scenario": "stress", "method": "G5-E", "reference": "G5-R", "metric": "realized_service_cost"},
+  "comparisons": [
+    ["G5-E", "G5-R"], ["G5-E", "G5-O"], ["G5-R", "G5-O"],
+    ["G4-E", "G4-R"], ["G4-E", "G4-O"], ["G4-R", "G4-O"],
+    ["G5-O", "G4-O"], ["G5-R", "G4-R"], ["G5-E", "G4-E"],
+    ["G4-O", "B1"], ["G5-O", "B1"], ["G4-R", "B1"], ["G5-R", "B1"], ["G4-E", "B1"], ["G5-E", "B1"]
+  ],
+  "bootstrap": {"resamples": 10000, "seed": 4607, "confidence": 0.95, "tie_tolerance": 1e-9},
+  "statistics": {
+    "unit": "simulation seed within demand level",
+    "interval": "two-sided percentile paired bootstrap of the mean difference",
+    "primary_sign": "candidate minus reference",
+    "relative_cost_reduction": "100 * (mean reference - mean candidate) / mean reference",
+    "secondary": "exploratory with no multiplicity adjustment",
+    "realised_tail_fraction": 0.1
+  },
+  "randomness": {
+    "realisation": "original training-calibrated generator using the reserved case seed",
+    "forecast_and_evolution": "existing rolling stream_seed with distinct forecast/evolution namespaces, using the same case seed, public issue time and nominal demand across versions",
+    "bootstrap": "independent NumPy generator using seed 4607"
+  },
+  "failure_handling": {
+    "exclusions": "none; full key population and passed audits required for analysis",
+    "retries": "logged, explicit for failed attempts, with identical fingerprints; interrupted attempts may resume",
+    "invalid_simulations": "record the failed audit and halt; an invalid run cannot be excluded or retried as a transient failure"
+  }
+}
